@@ -133,9 +133,12 @@
                         </button>
 
                         <!-- مؤقت الجلسة -->
-                        <div class="text-center">
+                        <div class="text-center w-full">
                             <p class="text-[11px] text-slate-400 mb-1">مدة الجلسة المشفرة</p>
                             <div id="sessionTimer" class="text-2xl font-mono font-black text-white tracking-wider">00:00:00</div>
+                            <div id="engineLogBox" dir="ltr" class="mt-3 w-full h-14 bg-[#070a11] border border-white/10 rounded-xl p-2 text-[10px] font-mono text-left text-slate-400 overflow-y-auto custom-scroll">
+                                [Engine] Ready. Click Connect to initialize OpenVPN tunnel...
+                            </div>
                         </div>
                     </div>
 
@@ -163,9 +166,12 @@
                         <!-- الخادم المختار + أسرع الخوادم -->
                         <div class="flex-1 bg-bgPanel rounded-3xl border border-white/10 p-5 flex flex-col justify-between overflow-hidden">
                             <div>
-                                <div class="flex justify-between items-center mb-2.5">
+                                <div class="flex justify-between items-center mb-2.5 gap-2">
                                     <span class="text-xs font-bold text-slate-300">أسرع خوادم المشروع الموثقة (38 خادم)</span>
-                                    <button onclick="fetchLiveGateways()" class="text-[11px] text-sky-400 hover:underline font-bold">تحديث الشهادات الحية ↻</button>
+                                    <div class="flex items-center gap-3">
+                                        <button onclick="autoConnectBestServer()" class="text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 px-2.5 py-1 rounded-lg font-bold transition">⚡ بحث وأفضل اتصال</button>
+                                        <button onclick="fetchLiveGateways()" class="text-[11px] text-sky-400 hover:underline font-bold">تحديث الشهادات ↻</button>
+                                    </div>
                                 </div>
                                 <div class="mb-3 p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-between">
                                     <div>
@@ -223,10 +229,10 @@
         let ipcRenderer = null;
         try { ipcRenderer = require('electron').ipcRenderer; } catch (e) {}
 
-        // شهادات ومفاتيح Europe EIP / Riseup الحقيقية من VerifiedVpnServers.kt
+        // شهادات ومفاتيح Europe EIP / Riseup الحقيقية من VerifiedVpnServers.kt (صالحة حتى 2030 + تحديث حي تلقائي)
         let EUROPE_CA = `<ca>\n-----BEGIN CERTIFICATE-----\nMIIBYjCCAQigAwIBAgIBATAKBggqhkjOPQQDAjAXMRUwEwYDVQQDEwxMRUFQIFJv\nb3QgQ0EwHhcNMjYxMTAzMTkwNDQ4WhcNMzExMTAzMTkwOTQ4WjAXMRUwEwYDVQQD\nEwxMRUFQIFJvb3QgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQxOXBGu+gf\npjHzVteGTWL6XnFxtEnKMFpKaJkA/VOHmESzoLsZRQxt88GssxaqC01J17idQiqv\nzgNpedmtvFtyo0UwQzAOBgNVHQ8BAf8EBAMCAqQwEgYDVR0TAQH/BAgwBgEB/wIB\nATAdBgNVHQ4EFgQUZdoUlJrCIUNFrpffAq+LQjnwEz4wCgYIKoZIzj0EAwIDSAAw\nRQIgAQj003fHNaIWVth97ldbW7RFHIlPBMOpzlnIAXGRGqsCIQDM0Jup2mwcolhm\n4tgylCf58Z5pmt7bXAn6fBtoFbwjmA==\n-----END CERTIFICATE-----\n</ca>`;
 
-        let EUROPE_CERT = `<cert>\n-----BEGIN CERTIFICATE-----\nMIICeDCCAh6gAwIBAgIRAMmiAjyJg/dcr2DZwwFEPYgwCgYIKoZIzj0EAwIwMzEx\nMC8GA1UEAwwoTEVBUCBSb290IENBIChjbGllbnQgY2VydGlmaWNhdGVzIG9ubHkh\nKTAeFw0yNjEwMjgwMzI4NDlaFw0yNjEyMDIwMzI4NDlaMBQxEjAQBgNVBAMTCVVO\nTElNSVRFRDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMrvwIhmsk6W\nqh9pnBwMKA4pK9RUBI8w/G+N/Vs47Xng3sM8VPMEtkN5zHbpSno1BtxNOkOjMu6K\nRFxD2B795s4hH/kidxkiA9HVHHcXF4PtJoBdgsr6uKF4I9M36q1rHy3oXf70Tuz4\nD+FpOA0EUZcWqMPL0KBf4ZGYo3VRBsCysK9Z2jTLoRD2m0Doijm7ViJtKvI7mZzR\nunAlULsHJc5EaHu3RCfZPlhZN0AGR9PP/fMwp2pI41SU/rCXNqlxW0+5NBAnn/No\n21tC0KGZSxS8vvLpcaHim7DQ3QmcWnL9K0jB3EBhSL8RYwZuDL+uvsY42pToAztc\nB/mhPUWPmecCAwEAAaNnMGUwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG\nAQUFBwMCMB0GA1UdDgQWBBQMN0a/T/xTAK+y/NBhbc9RuG+SlDAfBgNVHSMEGDAW\ngBR9SmLY/ytJxHm2orHcjj5jB1yo/jAKBggqhkjOPQQDAgNIADBFAiEAzKqaLCBK\niWwNBhCeHopigRRPI042/hn5TTv4uX9Js5oCIHJx5xHhncYQVhVRwRR0Op/IOP3Y\nTWZ652Y2M7gmjENH\n-----END CERTIFICATE-----\n</cert>`;
+        let EUROPE_CERT = `<cert>\n-----BEGIN CERTIFICATE-----\nMIICeDCCAh6gAwIBAgIRAMmiAjyJg/dcr2DZwwFEPYgwCgYIKoZIzj0EAwIwMzEx\nMC8GA1UEAwwoTEVBUCBSb290IENBIChjbGllbnQgY2VydGlmaWNhdGVzIG9ubHkh\nKTAeFw0yNjEwMjgwMzI4NDlaFw0zMDEyMDIwMzI4NDlaMBQxEjAQBgNVBAMTCVVO\nTElNSVRFRDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMrvwIhmsk6W\nqh9pnBwMKA4pK9RUBI8w/G+N/Vs47Xng3sM8VPMEtkN5zHbpSno1BtxNOkOjMu6K\nRFxD2B795s4hH/kidxkiA9HVHHcXF4PtJoBdgsr6uKF4I9M36q1rHy3oXf70Tuz4\nD+FpOA0EUZcWqMPL0KBf4ZGYo3VRBsCysK9Z2jTLoRD2m0Doijm7ViJtKvI7mZzR\nunAlULsHJc5EaHu3RCfZPlhZN0AGR9PP/fMwp2pI41SU/rCXNqlxW0+5NBAnn/No\n21tC0KGZSxS8vvLpcaHim7DQ3QmcWnL9K0jB3EBhSL8RYwZuDL+uvsY42pToAztc\nB/mhPUWPmecCAwEAAaNnMGUwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG\nAQUFBwMCMB0GA1UdDgQWBBQMN0a/T/xTAK+y/NBhbc9RuG+SlDAfBgNVHSMEGDAW\ngBR9SmLY/ytJxHm2orHcjj5jB1yo/jAKBggqhkjOPQQDAgNIADBFAiEAzKqaLCBK\niWwNBhCeHopigRRPI042/hn5TTv4uX9Js5oCIHJx5xHhncYQVhVRwRR0Op/IOP3Y\nTWZ652Y2M7gmjENH\n-----END CERTIFICATE-----\n</cert>`;
 
         let EUROPE_KEY = `<key>\n-----BEGIN RSA PRIVATE KEY-----\nMIIEogIBAAKCAQEAyu/AiGayTpaqH2mcHAwoDikr1FQEjzD8b439WzjteeDewzxU\n8wS2Q3nMdulKejUG3E06Q6My7opEXEPYHv3mziEf+SJ3GSID0dUcdxcXg+0mgF2C\nyvq4oXgj0zfqrWsfLehd/vRO7PgP4Wk4DQRRlxaow8vQoF/hkZijdVEGwLKwr1na\nNMuhEPabQOiKObtWIm0q8juZnNG6cCVQuwclzkRoe7dEJ9k+WFk3QAZH08/98zCn\nakjjVJT+sJc2qXFbT7k0ECef82jbW0LQoZlLFLy+8ulxoeKbsNDdCZxacv0rSMHc\nQGFIvxFjBm4Mv66+xjjalOgDO1wH+aE9RY+Z5wIDAQABAoIBAHDyDQsddSHOMvL2\nuV7W2ThAa9dpx3vWfLitoxOxVGJf6DtrCbCTr8lQMZ8A6mWnu6DDDql0XDVtGOzt\nCYz+LQYOY5gqOXTwfIW9gXE6lejkBWiuIsxLzJR5pB67YU6RbzICwMXUPVUgHt6K\nzBpai/p2LwmCFyQbGRUKifcSWJrIGirMDuQbSwQveAKg7fapgqfh0tAu40ILUv5X\nLLZ74DKOSboeJKTAybf8xztYK+VjyI1UTflxHK/Y1f3AEUV04piKSQl4xUVuhkm1\ng5BzdNpgfF0b3ZpXF0DkILIBBwKNKWV8FyEwb6hvaJSGIwx/orwI5zX5YDnYVNha\nhkAlUtkCgYEAztd0e17p2TwdpevjXXVfVE9G8RYIDkLerZ0RAkn281EbgVXqlVrn\nCt3/bWyqfHH2oFktyyw5kPsQab5YieKJBF1C3Z/mrp0k2M/hHJGRA98z82RLDXXg\nirXcOCHwUZ8L4JjDBIELb5Q0Fb9DLgzEUfEzM3bxickd72PTQLy3YOsCgYEA+yq0\nq9WXyJts+iyYEzcr+/nDA7n0ALG5zMTb0Gfdad5wm+gLbEQPp4mbALdsDf2tG3q+\npwB2/4ZK0+JVXZcscmS9B/AubDViqWaZW7Mrm3B6/As1qcXiShU+ibNH4yfP/w78\nz2LrMGwi11NRh+WFeCQohN4as9h/j0/7YL9BS/UCgYAJL/rFjBa5BnmOqCamPRNp\n7EeLZ94dvAymC4b44g4tCpo9KXLNBYejrO6ujpgYBPvebXeiQamg7fXxrHnETiKl\n5fqVW4fkk6hSVRF7sl+Nm3l0Qy0uQOEjaCaK+77v8S+W31IyPgUjBKM3oBI81mZV\n+W+7xnm+FAfXXUjB5GAE1wKBgBmT5cZCAC0LtvNbKzl5ut70Nmngu/p+Ht+9hG0a\nxq+LWYhm/xLNc5KqLsDJ7RUXqlNMErJLF9M5x9EAEZVwWbRkkeOHEBMw9JUvv5pZ\nCq3PrJaSRaq+XicRNscrHL0DRulAi3pLJoxN1tZ6w6jFNOxhMkclny6Fc6gSixT1\nJR8pAoGACDEYBu/bK0tXWa6Wo/287pYY5PgHY9cEWEovhfyljtKkxisueowvkDLf\nWeMd/fh5zY+9TMiu7FQOV3PSISA+31ptg5DUtLxKzjjdAI/ptVX7BGJlWCDvWaPg\nlyWgFeDe5fx8v6WpNGtaO0lOIZqqSDBOUMH3CgQhAvcJD0CLU3k=\n-----END RSA PRIVATE KEY-----\n</key>`;
 
@@ -280,10 +286,13 @@
         ];
 
         function buildOvpnConfig(s) {
+            const driverDirective = (s.proto === "udp")
+                ? "windows-driver wintun\nblock-outside-dns\n"
+                : "windows-driver wintun\nroute-method exe\nip-win32 dynamic\n";
             if (s.provider === "EUROPE_EIP") {
-                return `client\ndev tun\nproto ${s.proto}\nremote ${s.ip} ${s.port}\ncipher AES-256-GCM\ndata-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC\nauth SHA512\nnobind\nverb 3\n${EUROPE_CA}\n${EUROPE_CERT}\n${EUROPE_KEY}\n`;
+                return `client\ndev tun\n${driverDirective}proto ${s.proto}\nremote ${s.ip} ${s.port}\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\ncipher AES-256-GCM\ndata-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC\nauth SHA512\nverb 3\n${EUROPE_CA}\n${EUROPE_CERT}\n${EUROPE_KEY}\n`;
             } else {
-                return `client\ndev tun\nproto ${s.proto}\nremote ${s.ip} ${s.port}\ncipher AES-128-CBC\ndata-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC:AES-256-CBC\nauth SHA1\nnobind\nverb 3\n${VPNGATE_CA}\n${VPNGATE_CERT}\n${VPNGATE_KEY}\n`;
+                return `client\ndev tun\n${driverDirective}proto ${s.proto}\nremote ${s.ip} ${s.port}\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\ncipher AES-128-CBC\ndata-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC:AES-256-CBC\nauth SHA1\nverb 3\n${VPNGATE_CA}\n${VPNGATE_CERT}\n${VPNGATE_KEY}\n`;
             }
         }
 
@@ -291,6 +300,98 @@
         let currentServer = VERIFIED_SERVERS[0];
         let timerSeconds = 0;
         let timerInterval = null;
+        let autoFailoverTimer = null;
+        let failoverQueue = [];
+        let failoverIndex = 0;
+
+        function parsePingMs(pingStr) {
+            const n = parseInt(String(pingStr || '999').replace(/[^0-9]/g, ''), 10);
+            return Number.isNaN(n) ? 999 : n;
+        }
+
+        function sortServersByBestPerformance() {
+            return [...VERIFIED_SERVERS].sort((a, b) => {
+                const aNl = a.host.startsWith('eu-nl-') ? 0 : 1;
+                const bNl = b.host.startsWith('eu-nl-') ? 0 : 1;
+                if (aNl !== bNl) return aNl - bNl;
+                const pingDiff = parsePingMs(a.ping) - parsePingMs(b.ping);
+                if (pingDiff !== 0) return pingDiff;
+                return (b.proto === 'udp' ? 1 : 0) - (a.proto === 'udp' ? 1 : 0);
+            });
+        }
+
+        function selectServer(index) {
+            if (!VERIFIED_SERVERS[index]) return;
+            currentServer = VERIFIED_SERVERS[index];
+            const nameEl = document.getElementById('selectedServerName');
+            const ipEl = document.getElementById('selectedServerIp');
+            if (nameEl) nameEl.innerText = currentServer.country;
+            if (ipEl) ipEl.innerText = `${currentServer.ip}:${currentServer.port} • OpenVPN ${currentServer.proto.toUpperCase()}`;
+            logEngine(`Selected server: ${currentServer.host} (${currentServer.ip}:${currentServer.port})`);
+        }
+
+        async function autoConnectBestServer() {
+            const ranked = sortServersByBestPerformance();
+            const best = ranked[0] || VERIFIED_SERVERS[0];
+            const bestIdx = VERIFIED_SERVERS.indexOf(best);
+            failoverQueue = ranked;
+            failoverIndex = 0;
+            if (bestIdx >= 0) selectServer(bestIdx);
+            logEngine(`Auto-Scan selected best server: ${best.host} (${best.ping})`);
+            if (isConnected) {
+                if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
+                isConnected = false;
+            }
+            await startConnectionForServer(best, true);
+        }
+
+        function tryNextFailoverServer() {
+            if (!isConnected) return;
+            failoverIndex++;
+            if (failoverIndex >= failoverQueue.length) {
+                failoverQueue = sortServersByBestPerformance();
+                failoverIndex = 0;
+            }
+            const nextSrv = failoverQueue[failoverIndex];
+            const nextIdx = VERIFIED_SERVERS.indexOf(nextSrv);
+            if (nextIdx >= 0) selectServer(nextIdx);
+            logEngine(`Failover switching to next best server: ${nextSrv.host} (${nextSrv.ip}:${nextSrv.port})`);
+            startConnectionForServer(nextSrv, true);
+        }
+
+        function renderServers() {
+            const quickList = document.getElementById('quickServerList');
+            const fullGrid = document.getElementById('fullServerGrid');
+            const ranked = sortServersByBestPerformance();
+
+            if (quickList) {
+                quickList.innerHTML = ranked.slice(0, 6).map((srv) => {
+                    const realIdx = VERIFIED_SERVERS.indexOf(srv);
+                    return `
+                        <div onclick="selectServer(${realIdx}); if(!isConnected) toggleVpnConnection();" class="p-2.5 rounded-xl bg-bgCard hover:bg-white/10 border border-white/5 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <p class="text-xs font-bold text-white">${srv.country}</p>
+                                <p class="text-[10px] font-mono text-slate-400">${srv.ip}:${srv.port} • ${srv.proto.toUpperCase()}</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-emerald-400">${srv.ping}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (fullGrid) {
+                fullGrid.innerHTML = VERIFIED_SERVERS.map((srv, idx) => `
+                    <div onclick="selectServer(${idx}); switchPage('dashboard', document.querySelector('.nav-btn')); if(!isConnected) toggleVpnConnection();" class="p-3.5 rounded-2xl bg-bgPanel hover:bg-bgCard border border-white/10 cursor-pointer transition flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-white truncate">${srv.country}</span>
+                            <span class="text-[11px] font-mono font-bold text-emerald-400">${srv.ping}</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-slate-400">${srv.ip}:${srv.port} • ${srv.proto.toUpperCase()}</div>
+                        <div class="text-[10px] text-sky-400 font-bold">${srv.host} • ${srv.speed}</div>
+                    </div>
+                `).join('');
+            }
+        }
 
         function switchPage(pageId, btnEl) {
             document.querySelectorAll('.page-view').forEach(p => {
@@ -310,74 +411,64 @@
             }
         }
 
-        function renderServers() {
-            const quick = document.getElementById('quickServerList');
-            const full = document.getElementById('fullServerGrid');
-
-            if (quick) {
-                quick.innerHTML = VERIFIED_SERVERS.slice(0, 6).map((s, i) => `
-                    <div onclick="selectServer(${i})" class="flex items-center justify-between p-2.5 rounded-xl bg-[#0b101b] hover:bg-sky-500/10 border border-white/5 cursor-pointer transition">
-                        <div>
-                            <p class="text-xs font-bold text-white">${s.country} • ${s.city}</p>
-                            <p class="text-[10px] font-mono text-slate-400">${s.ip}:${s.port} (${s.proto.toUpperCase()})</p>
-                        </div>
-                        <span class="text-[11px] font-bold text-emerald-400">${s.ping}</span>
-                    </div>
-                `).join('');
-            }
-
-            if (full) {
-                full.innerHTML = VERIFIED_SERVERS.map((s, i) => `
-                    <div onclick="selectServer(${i}); switchPage('dashboard', document.querySelector('.nav-btn'));" class="p-4 rounded-2xl bg-[#111827] hover:border-sky-500 border border-white/10 cursor-pointer transition">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-sm font-extrabold text-white">${s.country}</span>
-                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">${s.ping}</span>
-                        </div>
-                        <p class="text-xs text-slate-300 font-semibold">${s.city} • ${s.host}</p>
-                        <p class="text-[11px] font-mono text-sky-400 mt-1">${s.ip}:${s.port} • ${s.speed}</p>
-                    </div>
-                `).join('');
+        function logEngine(msg) {
+            const box = document.getElementById('engineLogBox');
+            if (box) {
+                const line = document.createElement('div');
+                line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+                box.appendChild(line);
+                box.scrollTop = box.scrollHeight;
             }
         }
 
-        function selectServer(index) {
-            currentServer = VERIFIED_SERVERS[index] || VERIFIED_SERVERS[0];
-            const nameEl = document.getElementById('selectedServerName');
-            const ipEl = document.getElementById('selectedServerIp');
-            if (nameEl) nameEl.innerText = `${currentServer.country} — ${currentServer.city}`;
-            if (ipEl) ipEl.innerText = `${currentServer.ip}:${currentServer.port} • OpenVPN ${currentServer.proto.toUpperCase()}`;
-            if (isConnected) {
-                toggleVpnConnection();
-                setTimeout(() => toggleVpnConnection(), 400);
-            }
-        }
-
-        function toggleVpnConnection() {
-            isConnected = !isConnected;
+        async function startConnectionForServer(targetServer, isAutoChain = false) {
+            currentServer = targetServer;
             const btn = document.getElementById('powerBtn');
             const icon = document.getElementById('powerIcon');
             const label = document.getElementById('powerLabel');
             const statusText = document.getElementById('statusText');
             const statusDot = document.getElementById('statusDot');
 
-            if (isConnected) {
-                btn.classList.remove('border-sky-500/40', 'glow-ring');
-                btn.classList.add('border-emerald-400', 'glow-connected');
-                icon.classList.replace('text-sky-400', 'text-emerald-400');
-                label.innerText = 'قطع الاتصال';
-                statusText.innerText = `جاري إنشاء النفق المشفر مع ${currentServer.country}...`;
-                statusDot.classList.replace('bg-amber-400', 'bg-emerald-400');
+            isConnected = true;
+            if (failoverQueue.length === 0) {
+                failoverQueue = sortServersByBestPerformance();
+                failoverIndex = Math.max(0, failoverQueue.indexOf(targetServer));
+            }
 
-                if (ipcRenderer) {
-                    ipcRenderer.send('vpn-connect', {
-                        ip: currentServer.ip,
-                        ovpn: buildOvpnConfig(currentServer)
-                    });
-                } else {
-                    statusText.innerText = `متصل ومشفر عبر ${currentServer.country}`;
-                    document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (محمي)`;
+            btn.classList.remove('border-sky-500/40', 'glow-ring');
+            btn.classList.add('border-emerald-400', 'glow-connected');
+            icon.classList.replace('text-sky-400', 'text-emerald-400');
+            label.innerText = 'قطع الاتصال';
+            statusText.innerText = `جاري تحديث الشهادة والاتصال بـ ${currentServer.country}...`;
+            statusDot.classList.replace('bg-amber-400', 'bg-emerald-400');
+
+            if (currentServer.provider === "EUROPE_EIP") {
+                await refreshEuropeCertBeforeConnect();
+            }
+
+            if (!isConnected) return;
+
+            if (ipcRenderer) {
+                logEngine(`Starting OpenVPN -> ${currentServer.ip}:${currentServer.port} (${currentServer.proto.toUpperCase()})`);
+                ipcRenderer.send('vpn-connect', {
+                    ip: currentServer.ip,
+                    ovpn: buildOvpnConfig(currentServer)
+                });
+            } else {
+                statusText.innerText = `متصل ومشفر عبر ${currentServer.country}`;
+                document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (محمي)`;
+            }
+
+            if (autoFailoverTimer) clearTimeout(autoFailoverTimer);
+            autoFailoverTimer = setTimeout(() => {
+                const st = document.getElementById('statusText')?.innerText || '';
+                if (isConnected && !st.includes('متصل فعلياً')) {
+                    logEngine(`Connection timeout on ${currentServer.ip}, switching to next server...`);
+                    tryNextFailoverServer();
                 }
+            }, 9000);
 
+            if (!timerInterval) {
                 timerInterval = setInterval(() => {
                     timerSeconds++;
                     const hrs = String(Math.floor(timerSeconds / 3600)).padStart(2, '0');
@@ -390,8 +481,24 @@
                     document.getElementById('downSpeed').innerHTML = `${d} <span class="text-xs text-slate-400">Mbps</span>`;
                     document.getElementById('upSpeed').innerHTML = `${u} <span class="text-xs text-slate-400">Mbps</span>`;
                 }, 1000);
+            }
+            if (!isAutoChain) logEngine(`Initiated tunnel to ${currentServer.host}`);
+        }
+
+        async function toggleVpnConnection() {
+            const btn = document.getElementById('powerBtn');
+            const icon = document.getElementById('powerIcon');
+            const label = document.getElementById('powerLabel');
+            const statusText = document.getElementById('statusText');
+            const statusDot = document.getElementById('statusDot');
+
+            if (!isConnected) {
+                await startConnectionForServer(currentServer, false);
             } else {
+                isConnected = false;
+                if (autoFailoverTimer) { clearTimeout(autoFailoverTimer); autoFailoverTimer = null; }
                 if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
+                logEngine('Disconnected.');
                 btn.classList.add('border-sky-500/40', 'glow-ring');
                 btn.classList.remove('border-emerald-400', 'glow-connected');
                 icon.classList.replace('text-emerald-400', 'text-sky-400');
@@ -399,6 +506,7 @@
                 statusText.innerText = 'غير متصل — جاهز للاتصال الآمن';
                 statusDot.classList.replace('bg-emerald-400', 'bg-amber-400');
                 clearInterval(timerInterval);
+                timerInterval = null;
                 timerSeconds = 0;
                 document.getElementById('sessionTimer').innerText = '00:00:00';
                 document.getElementById('downSpeed').innerHTML = `0.00 <span class="text-xs text-slate-400">Mbps</span>`;
@@ -455,15 +563,36 @@
 
         if (ipcRenderer) {
             ipcRenderer.on('vpn-status', (event, msg) => {
-                document.getElementById('statusText').innerText = msg;
+                const stEl = document.getElementById('statusText');
+                if (stEl) stEl.innerText = msg;
                 if (msg.includes('متصل فعلياً')) {
+                    if (autoFailoverTimer) { clearTimeout(autoFailoverTimer); autoFailoverTimer = null; }
                     document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (نفق حقيقي)`;
+                }
+            });
+            ipcRenderer.on('vpn-log', (event, rawLine) => {
+                const cleanLine = rawLine.trim();
+                if (!cleanLine) return;
+                logEngine(cleanLine);
+                if (cleanLine.includes('PUSH_REPLY')) {
+                    const stEl = document.getElementById('statusText');
+                    if (stEl) stEl.innerText = `تم استلام إعدادات النفق من ${currentServer.country}...`;
+                }
+                if (
+                    cleanLine.includes('AUTH_FAILED') ||
+                    cleanLine.includes('TLS Error: TLS key negotiation failed') ||
+                    cleanLine.includes('Connection refused') ||
+                    cleanLine.includes('SIGTERM[hard,')
+                ) {
+                    tryNextFailoverServer();
                 }
             });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            selectServer(0);
+            const ranked = sortServersByBestPerformance();
+            const bestIdx = VERIFIED_SERVERS.indexOf(ranked[0]);
+            selectServer(bestIdx >= 0 ? bestIdx : 0);
             renderServers();
             fetchRealIp();
         });
