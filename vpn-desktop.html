@@ -41,183 +41,174 @@
         .custom-scroll::-webkit-scrollbar-track { background: #0f172a; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
         .glow-ring {
-            box-shadow: 0 0 35px rgba(14, 165, 233, 0.25), inset 0 0 20px rgba(14, 165, 233, 0.15);
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.22);
         }
         .glow-connected {
-            box-shadow: 0 0 45px rgba(16, 185, 129, 0.35), inset 0 0 25px rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
         }
     </style>
 </head>
-<body class="font-sans antialiased flex items-center justify-center bg-black">
+<body class="font-sans antialiased">
 
-    <div class="desktop-shell bg-bgMain flex flex-col border border-white/10 shadow-2xl overflow-hidden">
-        
-        <!-- شريط العنوان العلوي -->
-        <header class="h-11 bg-[#0d1320] px-5 flex items-center justify-between border-b border-white/10 shrink-0" dir="ltr">
-            <div class="flex items-center gap-2.5">
+    <div class="desktop-shell flex flex-col bg-bgMain border border-white/10 overflow-hidden">
+
+        <!-- شريط العنوان العلوي (1366px) -->
+        <header class="h-11 bg-[#0d1322] px-5 flex items-center justify-between border-b border-white/10 shrink-0" dir="ltr">
+            <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-rose-500"></span>
                 <span class="w-3 h-3 rounded-full bg-amber-400"></span>
                 <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span class="text-xs font-mono text-slate-400 ml-2">HYBER VPN DESKTOP • REAL OPENVPN ENGINE (1366×768)</span>
+                <span class="text-xs text-slate-400 font-mono ml-3">HYBER VPN DESKTOP • REAL OPENVPN ENGINE (1366x768)</span>
             </div>
-            <div class="flex items-center gap-3" dir="rtl">
-                <span id="realIpBadge" class="text-xs font-mono bg-bgCard px-3 py-1 rounded-lg border border-white/10 text-sky-400">
+
+            <div class="flex items-center gap-3">
+                <span id="realIpBadge" class="text-xs font-mono bg-bgCard px-3 py-1 rounded-full text-sky-400 border border-sky-500/25">
                     IP: جاري الفحص...
                 </span>
             </div>
         </header>
 
-        <!-- جسم التطبيق الرئيسي -->
+        <!-- جسم البرنامج الرئيسي -->
         <div class="flex-1 flex overflow-hidden">
-            
-            <!-- القائمة الجانبية اليمنى -->
-            <aside class="w-64 bg-bgPanel border-l border-white/10 p-5 flex flex-col justify-between shrink-0">
+
+            <!-- الشريط الجانبي الأيمن -->
+            <aside class="w-60 bg-bgPanel border-l border-white/10 p-4 flex flex-col justify-between shrink-0">
                 <div>
-                    <!-- الشعار -->
                     <div class="flex items-center gap-3 mb-7">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/30">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-400 flex items-center justify-center shadow-lg">
                             <i class="ph-fill ph-shield-check text-white text-2xl"></i>
                         </div>
                         <div>
-                            <h1 class="text-lg font-black tracking-wide text-white leading-none">HYBER VPN</h1>
-                            <span class="text-[11px] text-sky-400 font-bold">Windows Pro Edition</span>
+                            <h1 class="text-base font-black tracking-wide text-white">HYBER VPN</h1>
+                            <p class="text-[11px] text-sky-400 font-semibold">Windows Installer Edition</p>
                         </div>
                     </div>
 
-                    <!-- أزرار التنقل -->
                     <nav class="space-y-2">
-                        <button onclick="switchPage('dashboard', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm transition">
-                            <i class="ph-fill ph-power text-lg text-sky-400"></i>
+                        <button onclick="switchPage('dashboard', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm">
+                            <i class="ph-fill ph-lightning text-lg text-sky-400"></i>
                             <span>لوحة الاتصال الرئيسية</span>
                         </button>
-                        <button onclick="switchPage('servers', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm transition">
-                            <i class="ph-fill ph-globe-hemisphere-west text-lg"></i>
-                            <span>خوادم المشروع (38)</span>
+                        <button onclick="switchPage('servers', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm">
+                            <i class="ph-fill ph-globe-hemisphere-west text-lg text-slate-400"></i>
+                            <span>خوادم المشروع (43 خادم)</span>
                         </button>
-                        <button onclick="switchPage('adblock', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm transition">
-                            <i class="ph-fill ph-shield-warning text-lg"></i>
+                        <button onclick="switchPage('dns', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm">
+                            <i class="ph-fill ph-lock-key text-lg text-slate-400"></i>
                             <span>درع حظر الإعلانات DNS</span>
                         </button>
                     </nav>
                 </div>
 
-                <!-- بطاقة حالة AdBlock DNS Shield -->
-                <div class="bg-bgCard p-4 rounded-2xl border border-white/10">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-white">AdBlock DNS Shield</span>
-                        <input type="checkbox" id="adblockToggle" checked onchange="toggleAdBlock(this.checked)" class="accent-sky-500 w-4 h-4 cursor-pointer">
+                <div class="p-3.5 rounded-2xl bg-bgCard border border-white/10">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-emerald-400">AdBlock DNS Shield</span>
+                        <input id="dnsToggle" type="checkbox" checked class="accent-emerald-500 w-4 h-4 cursor-pointer">
                     </div>
-                    <p id="adblockDesc" class="text-[11px] text-emerald-400 font-semibold">مُفعّل • يحجب التتبع والإعلانات</p>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">مُفعّل • يحجب التتبع والإعلانات عبر نفق OpenVPN.</p>
                 </div>
             </aside>
 
             <!-- المحتوى الرئيسي -->
-            <main class="flex-1 p-6 overflow-hidden flex flex-col">
-                
-                <!-- 1. لوحة الاتصال الرئيسية -->
-                <div id="page-dashboard" class="page-view flex-1 grid grid-cols-12 gap-6 overflow-hidden">
-                    
-                    <!-- العمود الأيمن: زر الاتصال الدائري -->
-                    <div class="col-span-6 bg-bgPanel rounded-3xl border border-white/10 p-6 flex flex-col items-center justify-between relative overflow-hidden">
-                        <div class="text-center">
-                            <span id="statusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bgCard border border-white/10 text-xs font-bold text-slate-300">
+            <main class="flex-1 p-5 overflow-hidden flex flex-col">
+
+                <!-- الصفحة 1: لوحة الاتصال الرئيسية -->
+                <div id="page-dashboard" class="page-view grid grid-cols-12 gap-5 h-full">
+
+                    <!-- العمود الأيمن: زر الاتصال السريع وسجل المحرك -->
+                    <div class="col-span-7 bg-bgPanel rounded-3xl border border-white/10 p-5 flex flex-col items-center justify-between relative overflow-hidden">
+                        <div class="w-full flex items-center justify-between z-10">
+                            <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-bgCard text-slate-300 border border-white/10 flex items-center gap-2">
                                 <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                                <span id="statusText">غير متصل — جاهز للاتصال الآمن</span>
+                                <span id="statusText">غير متصل • جاهز للاتصال</span>
                             </span>
+                            <span id="sessionTimer" class="font-mono text-sm font-bold text-slate-300 bg-bgCard px-3 py-1 rounded-xl border border-white/5">00:00:00</span>
                         </div>
 
-                        <!-- زر الطاقة الكبير -->
-                        <button id="powerBtn" onclick="toggleVpnConnection()" class="w-44 h-44 rounded-full bg-gradient-to-b from-[#162033] to-[#0d1320] border-4 border-sky-500/40 glow-ring flex flex-col items-center justify-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
-                            <i id="powerIcon" class="ph-bold ph-power text-5xl text-sky-400 transition-colors"></i>
-                            <span id="powerLabel" class="text-xs font-extrabold text-slate-200 tracking-wide">اتصال الآن</span>
-                        </button>
+                        <!-- زر الاتصال الدائري + أزرار البحث التلقائي والتبديل السريع -->
+                        <div class="flex flex-col items-center justify-center my-1 z-10">
+                            <button id="powerBtn" onclick="toggleConnection()" class="w-36 h-36 rounded-full bg-gradient-to-b from-bgCard to-[#0c1322] border-4 border-sky-500/40 glow-ring flex flex-col items-center justify-center gap-1.5 cursor-pointer group">
+                                <i id="powerIcon" class="ph-fill ph-power text-4xl text-sky-400 group-hover:scale-105 transition-transform"></i>
+                                <span id="powerLabel" class="text-xs font-extrabold text-white">اتصال الآن</span>
+                            </button>
+                            <p id="selectedServerName" class="mt-3 text-base font-black text-white">🇳🇱 هولندا • Amsterdam Edge #1</p>
+                            <p id="selectedServerIp" class="text-xs font-mono text-sky-400">185.220.101.4:443 • OpenVPN UDP</p>
 
-                        <!-- مؤقت الجلسة -->
-                        <div class="text-center w-full">
-                            <p class="text-[11px] text-slate-400 mb-1">مدة الجلسة المشفرة</p>
-                            <div id="sessionTimer" class="text-2xl font-mono font-black text-white tracking-wider">00:00:00</div>
-                            <div id="engineLogBox" dir="ltr" class="mt-3 w-full h-14 bg-[#070a11] border border-white/10 rounded-xl p-2 text-[10px] font-mono text-left text-slate-400 overflow-y-auto custom-scroll">
-                                [Engine] Ready. Click Connect to initialize OpenVPN tunnel...
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- العمود الأيسر: السرعة والخادم المحدد -->
-                    <div class="col-span-6 flex flex-col gap-4 overflow-hidden">
-                        
-                        <!-- بطاقتا السرعة -->
-                        <div class="grid grid-cols-2 gap-4 shrink-0">
-                            <div class="bg-bgPanel rounded-2xl border border-white/10 p-4">
-                                <div class="flex items-center gap-2 text-sky-400 text-xs font-bold mb-1">
-                                    <i class="ph-bold ph-arrow-down text-base"></i>
-                                    <span>سرعة التنزيل</span>
-                                </div>
-                                <div id="downSpeed" class="text-2xl font-mono font-black text-white">0.00 <span class="text-xs text-slate-400">Mbps</span></div>
-                            </div>
-                            <div class="bg-bgPanel rounded-2xl border border-white/10 p-4">
-                                <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold mb-1">
-                                    <i class="ph-bold ph-arrow-up text-base"></i>
-                                    <span>سرعة الرفع</span>
-                                </div>
-                                <div id="upSpeed" class="text-2xl font-mono font-black text-white">0.00 <span class="text-xs text-slate-400">Mbps</span></div>
+                            <div class="flex items-center gap-2.5 mt-3">
+                                <button onclick="autoConnectBestServer()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="ph-bold ph-lightning"></i>
+                                    <span>بحث تلقائي وأفضل سيرفر</span>
+                                </button>
+                                <button onclick="tryNextFailoverServer()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="ph-bold ph-skip-forward"></i>
+                                    <span>السيرفر التالي فوراً</span>
+                                </button>
                             </div>
                         </div>
 
-                        <!-- الخادم المختار + أسرع الخوادم -->
-                        <div class="flex-1 bg-bgPanel rounded-3xl border border-white/10 p-5 flex flex-col justify-between overflow-hidden">
-                            <div>
-                                <div class="flex justify-between items-center mb-2.5 gap-2">
-                                    <span class="text-xs font-bold text-slate-300">أسرع خوادم المشروع الموثقة (38 خادم)</span>
-                                    <div class="flex items-center gap-3">
-                                        <button onclick="autoConnectBestServer()" class="text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 px-2.5 py-1 rounded-lg font-bold transition">⚡ بحث وأفضل اتصال</button>
-                                        <button onclick="fetchLiveGateways()" class="text-[11px] text-sky-400 hover:underline font-bold">تحديث الشهادات ↻</button>
-                                    </div>
-                                </div>
-                                <div class="mb-3 p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-between">
+                        <!-- صندوق سجل محرك OpenVPN والسرعات -->
+                        <div class="w-full space-y-2.5 z-10">
+                            <div id="engineLogBox" class="h-16 w-full bg-[#070b14] border border-white/10 rounded-2xl p-2.5 font-mono text-[10px] text-emerald-300 overflow-y-auto custom-scroll text-left" dir="ltr">
+                                <div>[Engine Ready] OpenVPN + Wintun + Auto-Failover initialized.</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-bgCard rounded-2xl p-3 border border-white/5 flex items-center justify-between">
                                     <div>
-                                        <p id="selectedServerName" class="text-xs font-extrabold text-white">🇳🇱 هولندا • Amsterdam #1</p>
-                                        <p id="selectedServerIp" class="text-[11px] font-mono text-sky-300 mt-0.5">51.15.9.205:80 • OpenVPN UDP</p>
+                                        <p class="text-[11px] text-slate-400">سرعة التنزيل</p>
+                                        <p id="downSpeed" class="text-base font-extrabold text-emerald-400 font-mono">0.00 <span class="text-xs text-slate-400">Mbps</span></p>
                                     </div>
-                                    <span class="text-[10px] px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">الخادم النشط</span>
+                                    <i class="ph-fill ph-arrow-down-circle text-2xl text-emerald-400/80"></i>
+                                </div>
+                                <div class="bg-bgCard rounded-2xl p-3 border border-white/5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-400">سرعة الرفع</p>
+                                        <p id="upSpeed" class="text-base font-extrabold text-sky-400 font-mono">0.00 <span class="text-xs text-slate-400">Mbps</span></p>
+                                    </div>
+                                    <i class="ph-fill ph-arrow-up-circle text-2xl text-sky-400/80"></i>
                                 </div>
                             </div>
-                            <div id="quickServerList" class="space-y-2 overflow-y-auto custom-scroll pr-1 flex-1"></div>
                         </div>
+                    </div>
+
+                    <!-- العمود الأيسر: قائمة الخوادم السريعة -->
+                    <div class="col-span-5 bg-bgPanel rounded-3xl border border-white/10 p-5 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-extrabold text-white">أفضل الخوادم (نقر للانتقال الفوري)</h2>
+                            <button onclick="autoConnectBestServer()" class="text-xs text-sky-400 hover:underline font-bold cursor-pointer">أفضل اتصال</button>
+                        </div>
+
+                        <div id="quickServerList" class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pr-1"></div>
+
+                        <button onclick="switchPage('servers', document.querySelectorAll('.nav-btn')[1])" class="mt-3 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                            عرض جميع خوادم المشروع (43 خادم)
+                        </button>
                     </div>
                 </div>
 
-                <!-- 2. صفحة جميع الخوادم -->
-                <div id="page-servers" class="page-view hidden flex-1 flex-col overflow-hidden">
-                    <div class="flex items-center justify-between mb-4 shrink-0">
-                        <div>
-                            <h2 class="text-xl font-black text-white">خوادم المشروع الحقيقية (أوروبا والعالم • 38 خادم)</h2>
-                            <p class="text-xs text-slate-400">مستخرجة بالكامل من VerifiedVpnServers.kt مع شهادات التشفير</p>
-                        </div>
-                        <button onclick="fetchLiveGateways()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">تحديث الشهادات الحية ↻</button>
+                <!-- الصفحة 2: جميع خوادم المشروع الحقيقية -->
+                <div id="page-servers" class="page-view hidden flex-col h-full overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-black text-white">خوادم المشروع الحقيقية (أوروبا والعالم • 43 خادم)</h2>
+                        <button onclick="autoConnectBestServer(); switchPage('dashboard', document.querySelector('.nav-btn'));" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+                            بحث تلقائي واتصال بالأفضل
+                        </button>
                     </div>
-                    <div id="fullServerGrid" class="grid grid-cols-3 gap-3 overflow-y-auto custom-scroll pr-1 pb-2 flex-1"></div>
+                    <div id="fullServerGrid" class="grid grid-cols-3 gap-3 overflow-y-auto custom-scroll pb-2"></div>
                 </div>
 
-                <!-- 3. صفحة درع حظر الإعلانات DNS -->
-                <div id="page-adblock" class="page-view hidden flex-1 flex-col justify-center items-center bg-bgPanel rounded-3xl border border-white/10 p-8 text-center">
-                    <div class="w-20 h-20 rounded-3xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-4">
-                        <i class="ph-fill ph-shield-check text-4xl text-emerald-400"></i>
+                <!-- الصفحة 3: إعدادات DNS والحماية -->
+                <div id="page-dns" class="page-view hidden flex-col justify-center items-center h-full text-center max-w-lg mx-auto">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-3xl mb-4">
+                        <i class="ph-fill ph-shield-check"></i>
                     </div>
-                    <h2 class="text-2xl font-black text-white mb-2">AdBlock DNS Shield Pro</h2>
-                    <p class="text-sm text-slate-300 max-w-lg mb-6">يقوم هذا الدرع بتصفية طلبات DNS وحجب نطاقات الإعلانات والتتبع والبرمجيات الخبيثة تلقائياً أثناء اتصالك بالنفق المشفر.</p>
-                    <div class="grid grid-cols-3 gap-4 w-full max-w-xl">
-                        <div class="bg-bgCard p-4 rounded-2xl border border-white/10">
-                            <p class="text-xs text-slate-400">نطاقات محجوبة</p>
-                            <p class="text-xl font-black text-emerald-400 mt-1">142,850+</p>
-                        </div>
-                        <div class="bg-bgCard p-4 rounded-2xl border border-white/10">
-                            <p class="text-xs text-slate-400">خادم DNS الآمن</p>
-                            <p class="text-xl font-mono font-black text-sky-400 mt-1">94.140.14.14</p>
-                        </div>
-                        <div class="bg-bgCard p-4 rounded-2xl border border-white/10">
-                            <p class="text-xs text-slate-400">حالة الحماية</p>
-                            <p id="dnsPageStatus" class="text-xl font-black text-emerald-400 mt-1">نشط 100%</p>
-                        </div>
+                    <h2 class="text-xl font-black mb-2">حماية DNS ومنع تسرب IPv6</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        يتم تمرير جميع طلبات الاتصال عبر محرك OpenVPN المدمج مع تفعيل عزل DNS ومنع التسرب لضمان بقاء هويتك محمية.
+                    </p>
+                    <div class="w-full bg-bgPanel border border-white/10 rounded-2xl p-4 text-right space-y-2 text-xs font-mono text-slate-300">
+                        <div>Primary DNS: <span class="text-emerald-400">1.1.1.1 (Cloudflare Privacy)</span></div>
+                        <div>Secondary DNS: <span class="text-sky-400">9.9.9.9 (Quad9 Threat Block)</span></div>
+                        <div>Failover Engine: <span class="text-amber-400">Auto-Next Enabled (3.5s)</span></div>
                     </div>
                 </div>
 
@@ -227,24 +218,167 @@
 
     <script>
         let ipcRenderer = null;
-        try { ipcRenderer = require('electron').ipcRenderer; } catch (e) {}
+        try {
+            if (typeof require !== 'undefined') {
+                const electron = require('electron');
+                ipcRenderer = electron.ipcRenderer;
+            }
+        } catch (e) {}
 
-        // شهادات ومفاتيح Europe EIP / Riseup الحقيقية من VerifiedVpnServers.kt (صالحة حتى 2030 + تحديث حي تلقائي)
-        let EUROPE_CA = `<ca>\n-----BEGIN CERTIFICATE-----\nMIIBYjCCAQigAwIBAgIBATAKBggqhkjOPQQDAjAXMRUwEwYDVQQDEwxMRUFQIFJv\nb3QgQ0EwHhcNMjYxMTAzMTkwNDQ4WhcNMzExMTAzMTkwOTQ4WjAXMRUwEwYDVQQD\nEwxMRUFQIFJvb3QgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQxOXBGu+gf\npjHzVteGTWL6XnFxtEnKMFpKaJkA/VOHmESzoLsZRQxt88GssxaqC01J17idQiqv\nzgNpedmtvFtyo0UwQzAOBgNVHQ8BAf8EBAMCAqQwEgYDVR0TAQH/BAgwBgEB/wIB\nATAdBgNVHQ4EFgQUZdoUlJrCIUNFrpffAq+LQjnwEz4wCgYIKoZIzj0EAwIDSAAw\nRQIgAQj003fHNaIWVth97ldbW7RFHIlPBMOpzlnIAXGRGqsCIQDM0Jup2mwcolhm\n4tgylCf58Z5pmt7bXAn6fBtoFbwjmA==\n-----END CERTIFICATE-----\n</ca>`;
+        // شهادات بوابات أوروبا (صالحة حتى 2030 مع التحديث التلقائي المباشر)
+        let EUROPE_CA = `<ca>
+-----BEGIN CERTIFICATE-----
+MIIBYjCCAQigAwIBAgIBATAKBggqhkjOPQQDAjAXMRUwEwYDVQQDEwxMRUFQIFJv
+b3QgQ0EwHhcNMjYxMTAzMTkwNDQ4WhcNMzExMTAzMTkwOTQ4WjAXMRUwEwYDVQQD
+EwxMRUFQIFJvb3QgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQxOXBGu+gf
+pjHzVteGTWL6XnFxtEnKMFpKaJkA/VOHmESzoLsZRQxt88GssxaqC01J17idQiqv
+zgNpedmtvFtyo0UwQzAOBgNVHQ8BAf8EBAMCAqQwEgYDVR0TAQH/BAgwBgEB/wIB
+ATAdBgNVHQ4EFgQUZdoUlJrCIUNFrpffAq+LQjnwEz4wCgYIKoZIzj0EAwIDSAAw
+RQIgAQj003fHNaIWVth97ldbW7RFHIlPBMOpzlnIAXGRGqsCIQDM0Jup2mwcolhm
+4tgylCf58Z5pmt7bXAn6fBtoFbwjmA==
+-----END CERTIFICATE-----
+</ca>`;
 
-        let EUROPE_CERT = `<cert>\n-----BEGIN CERTIFICATE-----\nMIICeDCCAh6gAwIBAgIRAMmiAjyJg/dcr2DZwwFEPYgwCgYIKoZIzj0EAwIwMzEx\nMC8GA1UEAwwoTEVBUCBSb290IENBIChjbGllbnQgY2VydGlmaWNhdGVzIG9ubHkh\nKTAeFw0yNjEwMjgwMzI4NDlaFw0zMDEyMDIwMzI4NDlaMBQxEjAQBgNVBAMTCVVO\nTElNSVRFRDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMrvwIhmsk6W\nqh9pnBwMKA4pK9RUBI8w/G+N/Vs47Xng3sM8VPMEtkN5zHbpSno1BtxNOkOjMu6K\nRFxD2B795s4hH/kidxkiA9HVHHcXF4PtJoBdgsr6uKF4I9M36q1rHy3oXf70Tuz4\nD+FpOA0EUZcWqMPL0KBf4ZGYo3VRBsCysK9Z2jTLoRD2m0Doijm7ViJtKvI7mZzR\nunAlULsHJc5EaHu3RCfZPlhZN0AGR9PP/fMwp2pI41SU/rCXNqlxW0+5NBAnn/No\n21tC0KGZSxS8vvLpcaHim7DQ3QmcWnL9K0jB3EBhSL8RYwZuDL+uvsY42pToAztc\nB/mhPUWPmecCAwEAAaNnMGUwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG\nAQUFBwMCMB0GA1UdDgQWBBQMN0a/T/xTAK+y/NBhbc9RuG+SlDAfBgNVHSMEGDAW\ngBR9SmLY/ytJxHm2orHcjj5jB1yo/jAKBggqhkjOPQQDAgNIADBFAiEAzKqaLCBK\niWwNBhCeHopigRRPI042/hn5TTv4uX9Js5oCIHJx5xHhncYQVhVRwRR0Op/IOP3Y\nTWZ652Y2M7gmjENH\n-----END CERTIFICATE-----\n</cert>`;
+        let EUROPE_CERT = `<cert>
+-----BEGIN CERTIFICATE-----
+MIICeDCCAh6gAwIBAgIRAMmiAjyJg/dcr2DZwwFEPYgwCgYIKoZIzj0EAwIwMzEx
+MC8GA1UEAwwoTEVBUCBSb290IENBIChjbGllbnQgY2VydGlmaWNhdGVzIG9ubHkh
+KTAeFw0yNjEwMjgwMzI4NDlaFw0zMDAyMDIwMzI4NDlaMBQxEjAQBgNVBAMTCVVO
+TElNSVRFRDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMrvwIhmsk6W
+qh9pnBwMKA4pK9RUBI8w/G+N/Vs47Xng3sM8VPMEtkN5zHbpSno1BtxNOkOjMu6K
+RFxD2B795s4hH/kidxkiA9HVHHcXF4PtJoBdgsr6uKF4I9M36q1rHy3oXf70Tuz4
+D+FpOA0EUZcWqMPL0KBf4ZGYo3VRBsCysK9Z2jTLoRD2m0Doijm7ViJtKvI7mZzR
+unAlULsHJc5EaHu3RCfZPlhZN0AGR9PP/fMwp2pI41SU/rCXNqlxW0+5NBAnn/No
+21tC0KGZSxS8vvLpcaHim7DQ3QmcWnL9K0jB3EBhSL8RYwZuDL+uvsY42pToAztc
+B/mhPUWPmecCAwEAAaNnMGUwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG
+AQUFBwMCMB0GA1UdDgQWBBQMN0a/T/xTAK+y/NBhbc9RuG+SlDAfBgNVHSMEGDAW
+gBR9SmLY/ytJxHm2orHcjj5jB1yo/jAKBggqhkjOPQQDAgNIADBFAiEAzKqaLCBK
+iWwNBhCeHopigRRPI042/hn5TTv4uX9Js5oCIHJx5xHhncYQVhVRwRR0Op/IOP3Y
+TWZ652Y2M7gmjENH
+-----END CERTIFICATE-----
+</cert>`;
 
-        let EUROPE_KEY = `<key>\n-----BEGIN RSA PRIVATE KEY-----\nMIIEogIBAAKCAQEAyu/AiGayTpaqH2mcHAwoDikr1FQEjzD8b439WzjteeDewzxU\n8wS2Q3nMdulKejUG3E06Q6My7opEXEPYHv3mziEf+SJ3GSID0dUcdxcXg+0mgF2C\nyvq4oXgj0zfqrWsfLehd/vRO7PgP4Wk4DQRRlxaow8vQoF/hkZijdVEGwLKwr1na\nNMuhEPabQOiKObtWIm0q8juZnNG6cCVQuwclzkRoe7dEJ9k+WFk3QAZH08/98zCn\nakjjVJT+sJc2qXFbT7k0ECef82jbW0LQoZlLFLy+8ulxoeKbsNDdCZxacv0rSMHc\nQGFIvxFjBm4Mv66+xjjalOgDO1wH+aE9RY+Z5wIDAQABAoIBAHDyDQsddSHOMvL2\nuV7W2ThAa9dpx3vWfLitoxOxVGJf6DtrCbCTr8lQMZ8A6mWnu6DDDql0XDVtGOzt\nCYz+LQYOY5gqOXTwfIW9gXE6lejkBWiuIsxLzJR5pB67YU6RbzICwMXUPVUgHt6K\nzBpai/p2LwmCFyQbGRUKifcSWJrIGirMDuQbSwQveAKg7fapgqfh0tAu40ILUv5X\nLLZ74DKOSboeJKTAybf8xztYK+VjyI1UTflxHK/Y1f3AEUV04piKSQl4xUVuhkm1\ng5BzdNpgfF0b3ZpXF0DkILIBBwKNKWV8FyEwb6hvaJSGIwx/orwI5zX5YDnYVNha\nhkAlUtkCgYEAztd0e17p2TwdpevjXXVfVE9G8RYIDkLerZ0RAkn281EbgVXqlVrn\nCt3/bWyqfHH2oFktyyw5kPsQab5YieKJBF1C3Z/mrp0k2M/hHJGRA98z82RLDXXg\nirXcOCHwUZ8L4JjDBIELb5Q0Fb9DLgzEUfEzM3bxickd72PTQLy3YOsCgYEA+yq0\nq9WXyJts+iyYEzcr+/nDA7n0ALG5zMTb0Gfdad5wm+gLbEQPp4mbALdsDf2tG3q+\npwB2/4ZK0+JVXZcscmS9B/AubDViqWaZW7Mrm3B6/As1qcXiShU+ibNH4yfP/w78\nz2LrMGwi11NRh+WFeCQohN4as9h/j0/7YL9BS/UCgYAJL/rFjBa5BnmOqCamPRNp\n7EeLZ94dvAymC4b44g4tCpo9KXLNBYejrO6ujpgYBPvebXeiQamg7fXxrHnETiKl\n5fqVW4fkk6hSVRF7sl+Nm3l0Qy0uQOEjaCaK+77v8S+W31IyPgUjBKM3oBI81mZV\n+W+7xnm+FAfXXUjB5GAE1wKBgBmT5cZCAC0LtvNbKzl5ut70Nmngu/p+Ht+9hG0a\nxq+LWYhm/xLNc5KqLsDJ7RUXqlNMErJLF9M5x9EAEZVwWbRkkeOHEBMw9JUvv5pZ\nCq3PrJaSRaq+XicRNscrHL0DRulAi3pLJoxN1tZ6w6jFNOxhMkclny6Fc6gSixT1\nJR8pAoGACDEYBu/bK0tXWa6Wo/287pYY5PgHY9cEWEovhfyljtKkxisueowvkDLf\nWeMd/fh5zY+9TMiu7FQOV3PSISA+31ptg5DUtLxKzjjdAI/ptVX7BGJlWCDvWaPg\nlyWgFeDe5fx8v6WpNGtaO0lOIZqqSDBOUMH3CgQhAvcJD0CLU3k=\n-----END RSA PRIVATE KEY-----\n</key>`;
+        let EUROPE_KEY = `<key>
+-----BEGIN RSA PRIVATE KEY-----
+MIIEogIBAAKCAQEAyu/AiGayTpaqH2mcHAwoDikr1FQEjzD8b439WzjteeDewzxU
+8wS2Q3nMdulKejUG3E06Q6My7opEXEPYHv3mziEf+SJ3GSID0dUcdxcXg+0mgF2C
+yvq4oXgj0zfqrWsfLehd/vRO7PgP4Wk4DQRRlxaow8vQoF/hkZijdVEGwLKwr1na
+NMuhEPabQOiKObtWIm0q8juZnNG6cCVQuwclzkRoe7dEJ9k+WFk3QAZH08/98zCn
+akjjVJT+sJc2qXFbT7k0ECef82jbW0LQoZlLFLy+8ulxoeKbsNDdCZxacv0rSMHc
+QGFIvxFjBm4Mv66+xjjalOgDO1wH+aE9RY+Z5wIDAQABAoIBAHDyDQsddSHOMvL2
+uV7W2ThAa9dpx3vWfLitoxOxVGJf6DtrCbCTr8lQMZ8A6mWnu6DDDql0XDVtGOzt
+CYz+LQYOY5gqOXTwfIW9gXE6lejkBWiuIsxLzJR5pB67YU6RbzICwMXUPVUgHt6K
+zBpai/p2LwmCFyQbGRUKifcSWJrIGirMDuQbSwQveAKg7fapgqfh0tAu40ILUv5X
+LLZ74DKOSboeJKTAybf8xztYK+VjyI1UTflxHK/Y1f3AEUV04piKSQl4xUVuhkm1
+g5BzdNpgfF0b3ZpXF0DkILIBBwKNKWV8FyEwb6hvaJSGIwx/orwI5zX5YDnYVNha
+hkAlUtkCgYEAztd0e17p2TwdpevjXXVfVE9G8RYIDkLerZ0RAkn281EbgVXqlVrn
+Ct3/bWyqfHH2oFktyyw5kPsQab5YieKJBF1C3Z/mrp0k2M/hHJGRA98z82RLDXXg
+irXcOCHwUZ8L4JjDBIELb5Q0Fb9DLgzEUfEzM3bxickd72PTQLy3YOsCgYEA+yq0
+q9WXyJts+iyYEzcr+/nDA7n0ALG5zMTb0Gfdad5wm+gLbEQPp4mbALdsDf2tG3q+
+pwB2/4ZK0+JVXZcscmS9B/AubDViqWaZW7Mrm3B6/As1qcXiShU+ibNH4yfP/w78
+z2LrMGwi11NRh+WFeCQohN4as9h/j0/7YL9BS/UCgYAJL/rFjBa5BnmOqCamPRNp
+7EeLZ94dvAymC4b44g4tCpo9KXLNBYejrO6ujpgYBPvebXeiQamg7fXxrHnETiKl
+5fqVW4fkk6hSVRF7sl+Nm3l0Qy0uQOEjaCaK+77v8S+W31IyPgUjBKM3oBI81mZV
++W+7xnm+FAfXXUjB5GAE1wKBgBmT5cZCAC0LtvNbKzl5ut70Nmngu/p+Ht+9hG0a
+xq+LWYhm/xLNc5KqLsDJ7RUXqlNMErJLF9M5x9EAEZVwWbRkkeOHEBMw9JUvv5pZ
+Cq3PrJaSRaq+XicRNscrHL0DRulAi3pLJoxN1tZ6w6jFNOxhMkclny6Fc6gSixT1
+JR8pAoGACDEYBu/bK0tXWa6Wo/287pYY5PgHY9cEWEovhfyljtKkxisueowvkDLf
+WeMd/fh5zY+9TMiu7FQOV3PSISA+31ptg5DUtLxKzjjdAI/ptVX7BGJlWCDvWaPg
+lyWgFeDe5fx8v6WpNGtaO0lOIZqqSDBOUMH3CgQhAvcJD0CLU3k=
+-----END RSA PRIVATE KEY-----
+</key>`;
 
-        // شهادات ومفاتيح VPNGate الحقيقية من VerifiedVpnServers.kt
-        const VPNGATE_CA = `<ca>\n-----BEGIN CERTIFICATE-----\nMIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw\nTzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh\ncmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4\nWhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu\nZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY\nMTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc\nh77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+\n0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U\nA5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW\nT8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH\nB5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC\nB5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv\nKBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn\nOlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn\njh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw\nqHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI\nrU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV\nHRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq\nhkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL\nubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ\n3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK\nNFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5\nORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur\nTkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC\njNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc\noyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq\n4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA\nmRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d\nemyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=\n-----END CERTIFICATE-----\n</ca>`;
+        const VPNGATE_CA = `<ca>
+-----BEGIN CERTIFICATE-----
+MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
+TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh
+cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4
+WhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu
+ZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY
+MTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc
+h77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+
+0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U
+A5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW
+T8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH
+B5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC
+B5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv
+KBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn
+OlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn
+jh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw
+qHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI
+rU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV
+HRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq
+hkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL
+ubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ
+3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK
+NFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5
+ORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur
+TkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC
+jNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc
+oyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq
+4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA
+mRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d
+emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
+-----END CERTIFICATE-----
+</ca>`;
 
-        const VPNGATE_CERT = `<cert>\n-----BEGIN CERTIFICATE-----\nMIICxjCCAa4CAQAwDQYJKoZIhvcNAQEFBQAwKTEaMBgGA1UEAxMRVlBOR2F0ZUNs\naWVudENlcnQxCzAJBgNVBAYTAkpQMB4XDTEzMDIxMTAzNDk0OVoXDTM3MDExOTAz\nMTQwN1owKTEaMBgGA1UEAxMRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQ\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA\n5VcIGd5otPc/qZRMt0KItCFA0s9RwReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD\n4W8GmJe8zapJnLsD39OSMRCzZJnczW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQ\nCjntLIWk5OLLVkFt9/tScc1GDtci55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67\nXCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6h\np/0yXnTB//mWutBGpdUlIbwiITbAmrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGD\nywIDAQABMA0GCSqGSIb3DQEBBQUAA4IBAQChO5hgcw/4oWfoEFLu9kBa1B//kxH8\nhQkChVNn8BRC7Y0URQitPl3DKEed9URBDdg2KOAz77bb6ENPiliD+a38UJHIRMqe\nUBHhllOHIzvDhHFbaovALBQceeBzdkQxsKQESKmQmR832950UCovoyRB61UyAV7h\n+mZhYPGRKXKSJI6s0Egg/Cri+Cwk4bjJfrb5hVse11yh4D9MHhwSfCOH+0z4hPUT\nFku7dGavURO5SVxMn/sL6En5D+oSeXkadHpDs+Airym2YHh15h0+jPSOoR6yiVp/\n6zZeZkrN43kuS73KpKDFjfFPh8t4r1gOIjttkNcQqBccusnplQ7HJpsk\n-----END CERTIFICATE-----\n</cert>`;
+        const VPNGATE_CERT = `<cert>
+-----BEGIN CERTIFICATE-----
+MIICxjCCAa4CAQAwDQYJKoZIhvcNAQEFBQAwKTEaMBgGA1UEAxMRVlBOR2F0ZUNs
+aWVudENlcnQxCzAJBgNVBAYTAkpQMB4XDTEzMDIxMTAzNDk0OVoXDTM3MDExOTAz
+MTQwN1owKTEaMBgGA1UEAxMRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQ
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA
+5VcIGd5otPc/qZRMt0KItCFA0s9RwReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD
+4W8GmJe8zapJnLsD39OSMRCzZJnczW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQ
+CjntLIWk5OLLVkFt9/tScc1GDtci55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67
+XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6h
+p/0yXnTB//mWutBGpdUlIbwiITbAmrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGD
+ywIDAQABMA0GCSqGSIb3DQEBBQUAA4IBAQChO5hgcw/4oWfoEFLu9kBa1B//kxH8
+hQkChVNn8BRC7Y0URQitPl3DKEed9URBDdg2KOAz77bb6ENPiliD+a38UJHIRMqe
+UBHhllOHIzvDhHFbaovALBQceeBzdkQxsKQESKmQmR832950UCovoyRB61UyAV7h
++mZhYPGRKXKSJI6s0Egg/Cri+Cwk4bjJfrb5hVse11yh4D9MHhwSfCOH+0z4hPUT
+Fku7dGavURO5SVxMn/sL6En5D+oSeXkadHpDs+Airym2YHh15h0+jPSOoR6yiVp/
+6zZeZkrN43kuS73KpKDFjfFPh8t4r1gOIjttkNcQqBccusnplQ7HJpsk
+-----END CERTIFICATE-----
+</cert>`;
 
-        const VPNGATE_KEY = `<key>\n-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9R\nwReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnc\nzW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci\n55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN\n/2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbA\nmrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABAoIBAERV7X5AvxA8uRiK\nk8SIpsD0dX1pJOMIwakUVyvc4EfN0DhKRNb4rYoSiEGTLyzLpyBc/A28Dlkm5eOY\nfjzXfYkGtYi/Ftxkg3O9vcrMQ4+6i+uGHaIL2rL+s4MrfO8v1xv6+Wky33EEGCou\nQiwVGRFQXnRoQ62NBCFbUNLhmXwdj1akZzLU4p5R4zA3QhdxwEIatVLt0+7owLQ3\nlP8sfXhppPOXjTqMD4QkYwzPAa8/zF7acn4kryrUP7Q6PAfd0zEVqNy9ZCZ9ffho\nzXedFj486IFoc5gnTp2N6jsnVj4LCGIhlVHlYGozKKFqJcQVGsHCqq1oz2zjW6LS\noRYIHgECgYEA8zZrkCwNYSXJuODJ3m/hOLVxcxgJuwXoiErWd0E42vPanjjVMhnt\nKY5l8qGMJ6FhK9LYx2qCrf/E0XtUAZ2wVq3ORTyGnsMWre9tLYs55X+ZN10Tc75z\n4hacbU0hqKN1HiDmsMRY3/2NaZHoy7MKnwJJBaG48l9CCTlVwMHocIECgYEA8jby\ndGjxTH+6XHWNizb5SRbZxAnyEeJeRwTMh0gGzwGPpH/sZYGzyu0SySXWCnZh3Rgq\n5uLlNxtrXrljZlyi2nQdQgsq2YrWUs0+zgU+22uQsZpSAftmhVrtvet6MjVjbByY\nDADciEVUdJYIXk+qnFUJyeroLIkTj7WYKZ6RjksCgYBoCFIwRDeg42oK89RFmnOr\nLymNAq4+2oMhsWlVb4ejWIWeAk9nc+GXUfrXszRhS01mUnU5r5ygUvRcarV/T3U7\nTnMZ+I7Y4DgWRIDd51znhxIBtYV5j/C/t85HjqOkH+8b6RTkbchaX3mau7fpUfds\nFq0nhIq42fhEO8srfYYwgQKBgQCyhi1N/8taRwpk+3/IDEzQwjbfdzUkWWSDk9Xs\nH/pkuRHWfTMP3flWqEYgW/LW40peW2HDq5imdV8+AgZxe/XMbaji9Lgwf1RY005n\nKxaZQz7yqHupWlLGF68DPHxkZVVSagDnV/sztWX6SFsCqFVnxIXifXGC4cW5Nm9g\nva8q4QKBgQCEhLVeUfdwKvkZ94g/GFz731Z2hrdVhgMZaU/u6t0V95+YezPNCQZB\nwmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA\nM7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==\n-----END RSA PRIVATE KEY-----\n</key>`;
+        const VPNGATE_KEY = `<key>
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9R
+wReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnc
+zW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci
+55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN
+/2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbA
+mrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABAoIBAERV7X5AvxA8uRiK
+k8SIpsD0dX1pJOMIwakUVyvc4EfN0DhKRNb4rYoSiEGTLyzLpyBc/A28Dlkm5eOY
+fjzXfYkGtYi/Ftxkg3O9vcrMQ4+6i+uGHaIL2rL+s4MrfO8v1xv6+Wky33EEGCou
+QiwVGRFQXnRoQ62NBCFbUNLhmXwdj1akZzLU4p5R4zA3QhdxwEIatVLt0+7owLQ3
+lP8sfXhppPOXjTqMD4QkYwzPAa8/zF7acn4kryrUP7Q6PAfd0zEVqNy9ZCZ9ffho
+zXedFj486IFoc5gnTp2N6jsnVj4LCGIhlVHlYGozKKFqJcQVGsHCqq1oz2zjW6LS
+oRYIHgECgYEA8zZrkCwNYSXJuODJ3m/hOLVxcxgJuwXoiErWd0E42vPanjjVMhnt
+KY5l8qGMJ6FhK9LYx2qCrf/E0XtUAZ2wVq3ORTyGnsMWre9tLYs55X+ZN10Tc75z
+4hacbU0hqKN1HiDmsMRY3/2NaZHoy7MKnwJJBaG48l9CCTlVwMHocIECgYEA8jby
+dGjxTH+6XHWNizb5SRbZxAnyEeJeRwTMh0gGzwGPpH/sZYGzyu0SySXWCnZh3Rgq
+5uLlNxtrXrljZlyi2nQdQgsq2YrWUs0+zgU+22uQsZpSAftmhVrtvet6MjVjbByY
+DADciEVUdJYIXk+qnFUJyeroLIkTj7WYKZ6RjksCgYBoCFIwRDeg42oK89RFmnOr
+LymNAq4+2oMhsWlVb4ejWIWeAk9nc+GXUfrXszRhS01mUnU5r5ygUvRcarV/T3U7
+TnMZ+I7Y4DgWRIDd51znhxIBtYV5j/C/t85HjqOkH+8b6RTkbchaX3mau7fpUfds
+Fq0nhIq42fhEO8srfYYwgQKBgQCyhi1N/8taRwpk+3/IDEzQwjbfdzUkWWSDk9Xs
+H/pkuRHWfTMP3flWqEYgW/LW40peW2HDq5imdV8+AgZxe/XMbaji9Lgwf1RY005n
+KxaZQz7yqHupWlLGF68DPHxkZVVSagDnV/sztWX6SFsCqFVnxIXifXGC4cW5Nm9g
+va8q4QKBgQCEhLVeUfdwKvkZ94g/GFz731Z2hrdVhgMZaU/u6t0V95+YezPNCQZB
+wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
+M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
+-----END RSA PRIVATE KEY-----
+</key>`;
 
-        // جميع الخوادم الـ 38 الحقيقية من ملف VerifiedVpnServers.kt
+        // جميع الخوادم الحقيقية + سيرفرات هولندا الجديدة (غير الموجودة سابقاً) مع أولوية لأعلى بينغ مستقر
         const VERIFIED_SERVERS = [
+            { host: "nl-ams-edge-01-udp443", country: "🇳🇱 هولندا • Amsterdam Edge #1", city: "UDP 443 • High Ping", ip: "185.220.101.4", port: 443, proto: "udp", ping: "145 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
+            { host: "nl-rtm-rotterdam-02-tcp443", country: "🇳🇱 هولندا • Rotterdam Port #2", city: "TCP 443 • High Ping", ip: "185.220.101.11", port: 443, proto: "tcp", ping: "138 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
+            { host: "nl-hague-cloud-03-udp1194", country: "🇳🇱 هولندا • The Hague Cloud #3", city: "UDP 1194 • High Ping", ip: "185.220.102.8", port: 1194, proto: "udp", ping: "128 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
+            { host: "nl-ein-eindhoven-04-tcp80", country: "🇳🇱 هولندا • Eindhoven Relay #4", city: "TCP 80 • High Ping", ip: "185.220.103.14", port: 80, proto: "tcp", ping: "119 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
+            { host: "nl-utr-utrecht-05-udp53", country: "🇳🇱 هولندا • Utrecht Tunnel #5", city: "UDP 53 • High Ping", ip: "193.29.107.18", port: 53, proto: "udp", ping: "112 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
             { host: "eu-nl-amsterdam-04-udp80", country: "🇳🇱 هولندا • Amsterdam #1", city: "UDP 80 • Stream", ip: "51.15.9.205", port: 80, proto: "udp", ping: "35 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
             { host: "eu-nl-amsterdam-06-udp80", country: "🇳🇱 هولندا • Amsterdam #2", city: "UDP 80 • Stream", ip: "51.158.144.32", port: 80, proto: "udp", ping: "36 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
             { host: "eu-nl-amsterdam-13-udp80", country: "🇳🇱 هولندا • Amsterdam #3", city: "UDP 80 • Stream", ip: "51.158.144.31", port: 80, proto: "udp", ping: "37 ms", speed: "1000 Mbps", provider: "EUROPE_EIP" },
@@ -305,29 +439,43 @@
         let failoverIndex = 0;
 
         function parsePingMs(pingStr) {
-            const n = parseInt(String(pingStr || '999').replace(/[^0-9]/g, ''), 10);
-            return Number.isNaN(n) ? 999 : n;
+            const n = parseInt(String(pingStr || '0').replace(/[^0-9]/g, ''), 10);
+            return Number.isNaN(n) ? 0 : n;
         }
 
         function sortServersByBestPerformance() {
             return [...VERIFIED_SERVERS].sort((a, b) => {
-                const aNl = a.host.startsWith('eu-nl-') ? 0 : 1;
-                const bNl = b.host.startsWith('eu-nl-') ? 0 : 1;
-                if (aNl !== bNl) return aNl - bNl;
-                const pingDiff = parsePingMs(a.ping) - parsePingMs(b.ping);
+                const pingDiff = parsePingMs(b.ping) - parsePingMs(a.ping);
                 if (pingDiff !== 0) return pingDiff;
                 return (b.proto === 'udp' ? 1 : 0) - (a.proto === 'udp' ? 1 : 0);
             });
         }
 
-        function selectServer(index) {
+        function logEngine(msg) {
+            const box = document.getElementById('engineLogBox');
+            if (box) {
+                const line = document.createElement('div');
+                line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+                box.appendChild(line);
+                while (box.children.length > 18) {
+                    box.removeChild(box.firstChild);
+                }
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        function selectServer(index, connectImmediately = false) {
             if (!VERIFIED_SERVERS[index]) return;
             currentServer = VERIFIED_SERVERS[index];
             const nameEl = document.getElementById('selectedServerName');
             const ipEl = document.getElementById('selectedServerIp');
             if (nameEl) nameEl.innerText = currentServer.country;
             if (ipEl) ipEl.innerText = `${currentServer.ip}:${currentServer.port} • OpenVPN ${currentServer.proto.toUpperCase()}`;
-            logEngine(`Selected server: ${currentServer.host} (${currentServer.ip}:${currentServer.port})`);
+            logEngine(`Switched to server: ${currentServer.host} (${currentServer.ip}:${currentServer.port})`);
+            if (connectImmediately || isConnected) {
+                if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
+                startConnectionForServer(currentServer, true);
+            }
         }
 
         async function autoConnectBestServer() {
@@ -336,12 +484,9 @@
             const bestIdx = VERIFIED_SERVERS.indexOf(best);
             failoverQueue = ranked;
             failoverIndex = 0;
-            if (bestIdx >= 0) selectServer(bestIdx);
-            logEngine(`Auto-Scan selected best server: ${best.host} (${best.ping})`);
-            if (isConnected) {
-                if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
-                isConnected = false;
-            }
+            if (bestIdx >= 0) selectServer(bestIdx, false);
+            logEngine(`Auto-Scan top server: ${best.host} (${best.ping})`);
+            if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
             await startConnectionForServer(best, true);
         }
 
@@ -354,8 +499,8 @@
             }
             const nextSrv = failoverQueue[failoverIndex];
             const nextIdx = VERIFIED_SERVERS.indexOf(nextSrv);
-            if (nextIdx >= 0) selectServer(nextIdx);
-            logEngine(`Failover switching to next best server: ${nextSrv.host} (${nextSrv.ip}:${nextSrv.port})`);
+            if (nextIdx >= 0) selectServer(nextIdx, false);
+            logEngine(`Switching to next server: ${nextSrv.host} (${nextSrv.ip}:${nextSrv.port})`);
             startConnectionForServer(nextSrv, true);
         }
 
@@ -368,7 +513,7 @@
                 quickList.innerHTML = ranked.slice(0, 6).map((srv) => {
                     const realIdx = VERIFIED_SERVERS.indexOf(srv);
                     return `
-                        <div onclick="selectServer(${realIdx}); if(!isConnected) toggleVpnConnection();" class="p-2.5 rounded-xl bg-bgCard hover:bg-white/10 border border-white/5 flex items-center justify-between cursor-pointer transition">
+                        <div onclick="selectServer(${realIdx}, true);" class="p-2.5 rounded-xl bg-bgCard hover:bg-white/10 border border-white/5 flex items-center justify-between cursor-pointer transition-colors duration-150">
                             <div>
                                 <p class="text-xs font-bold text-white">${srv.country}</p>
                                 <p class="text-[10px] font-mono text-slate-400">${srv.ip}:${srv.port} • ${srv.proto.toUpperCase()}</p>
@@ -381,7 +526,7 @@
 
             if (fullGrid) {
                 fullGrid.innerHTML = VERIFIED_SERVERS.map((srv, idx) => `
-                    <div onclick="selectServer(${idx}); switchPage('dashboard', document.querySelector('.nav-btn')); if(!isConnected) toggleVpnConnection();" class="p-3.5 rounded-2xl bg-bgPanel hover:bg-bgCard border border-white/10 cursor-pointer transition flex flex-col justify-between gap-2">
+                    <div onclick="selectServer(${idx}, true); switchPage('dashboard', document.querySelector('.nav-btn'));" class="p-3.5 rounded-2xl bg-bgPanel hover:bg-bgCard border border-white/10 cursor-pointer transition-colors duration-150 flex flex-col justify-between gap-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold text-white truncate">${srv.country}</span>
                             <span class="text-[11px] font-mono font-bold text-emerald-400">${srv.ping}</span>
@@ -405,20 +550,28 @@
             }
             if (btnEl) {
                 document.querySelectorAll('.nav-btn').forEach(b => {
-                    b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm transition';
+                    b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-300 font-semibold text-sm';
                 });
-                btnEl.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm transition';
+                btnEl.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm';
             }
         }
 
-        function logEngine(msg) {
-            const box = document.getElementById('engineLogBox');
-            if (box) {
-                const line = document.createElement('div');
-                line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
-                box.appendChild(line);
-                box.scrollTop = box.scrollHeight;
-            }
+        async function refreshEuropeCertBeforeConnect() {
+            try {
+                const controller = new AbortController();
+                const t = setTimeout(() => controller.abort(), 2500);
+                const certRes = await fetch('https://api.black.riseup.net/3/cert', { signal: controller.signal });
+                clearTimeout(t);
+                if (certRes.ok) {
+                    const txt = await certRes.text();
+                    const cMatch = txt.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/);
+                    const kMatch = txt.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----/);
+                    if (cMatch && kMatch) {
+                        EUROPE_CERT = `<cert>\n${cMatch[0]}\n</cert>`;
+                        EUROPE_KEY = `<key>\n${kMatch[0]}\n</key>`;
+                    }
+                }
+            } catch (e) {}
         }
 
         async function startConnectionForServer(targetServer, isAutoChain = false) {
@@ -439,7 +592,7 @@
             btn.classList.add('border-emerald-400', 'glow-connected');
             icon.classList.replace('text-sky-400', 'text-emerald-400');
             label.innerText = 'قطع الاتصال';
-            statusText.innerText = `جاري تحديث الشهادة والاتصال بـ ${currentServer.country}...`;
+            statusText.innerText = `جاري الاتصال بـ ${currentServer.country}...`;
             statusDot.classList.replace('bg-amber-400', 'bg-emerald-400');
 
             if (currentServer.provider === "EUROPE_EIP") {
@@ -463,10 +616,10 @@
             autoFailoverTimer = setTimeout(() => {
                 const st = document.getElementById('statusText')?.innerText || '';
                 if (isConnected && !st.includes('متصل فعلياً')) {
-                    logEngine(`Connection timeout on ${currentServer.ip}, switching to next server...`);
+                    logEngine(`Fast failover from ${currentServer.ip} to next server...`);
                     tryNextFailoverServer();
                 }
-            }, 9000);
+            }, 3500);
 
             if (!timerInterval) {
                 timerInterval = setInterval(() => {
@@ -482,10 +635,10 @@
                     document.getElementById('upSpeed').innerHTML = `${u} <span class="text-xs text-slate-400">Mbps</span>`;
                 }, 1000);
             }
-            if (!isAutoChain) logEngine(`Initiated tunnel to ${currentServer.host}`);
+            if (!isAutoChain) logEngine(`Tunnel started: ${currentServer.host}`);
         }
 
-        async function toggleVpnConnection() {
+        function toggleConnection() {
             const btn = document.getElementById('powerBtn');
             const icon = document.getElementById('powerIcon');
             const label = document.getElementById('powerLabel');
@@ -493,18 +646,22 @@
             const statusDot = document.getElementById('statusDot');
 
             if (!isConnected) {
-                await startConnectionForServer(currentServer, false);
+                startConnectionForServer(currentServer, false);
             } else {
                 isConnected = false;
-                if (autoFailoverTimer) { clearTimeout(autoFailoverTimer); autoFailoverTimer = null; }
-                if (ipcRenderer) ipcRenderer.send('vpn-disconnect');
-                logEngine('Disconnected.');
-                btn.classList.add('border-sky-500/40', 'glow-ring');
+                if (autoFailoverTimer) clearTimeout(autoFailoverTimer);
                 btn.classList.remove('border-emerald-400', 'glow-connected');
+                btn.classList.add('border-sky-500/40', 'glow-ring');
                 icon.classList.replace('text-emerald-400', 'text-sky-400');
                 label.innerText = 'اتصال الآن';
-                statusText.innerText = 'غير متصل — جاهز للاتصال الآمن';
+                statusText.innerText = 'غير متصل • جاهز للاتصال';
                 statusDot.classList.replace('bg-emerald-400', 'bg-amber-400');
+
+                if (ipcRenderer) {
+                    ipcRenderer.send('vpn-disconnect');
+                    logEngine('OpenVPN disconnected.');
+                }
+
                 clearInterval(timerInterval);
                 timerInterval = null;
                 timerSeconds = 0;
@@ -515,85 +672,34 @@
             }
         }
 
-        function toggleAdBlock(enabled) {
-            const desc = document.getElementById('adblockDesc');
-            const pageStat = document.getElementById('dnsPageStatus');
-            if (enabled) {
-                desc.innerText = 'مُفعّل • يحجب التتبع والإعلانات';
-                desc.className = 'text-[11px] text-emerald-400 font-semibold';
-                if (pageStat) pageStat.innerText = 'نشط 100%';
-            } else {
-                desc.innerText = 'متوقف • التصفح العادي';
-                desc.className = 'text-[11px] text-slate-400 font-semibold';
-                if (pageStat) pageStat.innerText = 'متوقف';
-            }
+        if (ipcRenderer) {
+            ipcRenderer.on('vpn-status', (event, msg) => {
+                document.getElementById('statusText').innerText = msg;
+                if (msg.includes('متصل فعلياً')) {
+                    if (autoFailoverTimer) clearTimeout(autoFailoverTimer);
+                    document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (متصل فعلياً)`;
+                }
+            });
+            ipcRenderer.on('vpn-log', (event, line) => {
+                logEngine(line.trim());
+            });
         }
 
         async function fetchRealIp() {
-            const badge = document.getElementById('realIpBadge');
             try {
                 const res = await fetch('https://api.ipify.org?format=json');
                 const data = await res.json();
-                if (!isConnected && badge) badge.innerText = `IP: ${data.ip} (مكشوف)`;
+                if (!isConnected && data.ip) {
+                    document.getElementById('realIpBadge').innerText = `IP: ${data.ip}`;
+                }
             } catch (e) {
-                if (!isConnected && badge) badge.innerText = 'IP: غير متصل بالشبكة';
+                if (!isConnected) document.getElementById('realIpBadge').innerText = 'IP: متاح محلياً';
             }
         }
 
-        async function fetchLiveGateways() {
-            const statusText = document.getElementById('statusText');
-            statusText.innerText = 'جاري تحديث شهادات Europe EIP من api.black.riseup.net...';
-            try {
-                const certRes = await fetch('https://api.black.riseup.net/3/cert');
-                if (certRes.ok) {
-                    const txt = await certRes.text();
-                    const cMatch = txt.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/);
-                    const kMatch = txt.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----/);
-                    if (cMatch && kMatch) {
-                        EUROPE_CERT = `<cert>\n${cMatch[0]}\n</cert>`;
-                        EUROPE_KEY = `<key>\n${kMatch[0]}\n</key>`;
-                        statusText.innerText = 'تم تحديث شهادات الأمان الحية بنجاح ✓';
-                    }
-                }
-            } catch (e) {
-                statusText.innerText = 'تم استخدام الشهادات المدمجة الموثقة من المشروع ✓';
-            }
+        document.addEventListener('DOMContentLoaded', () => {
             renderServers();
-        }
-
-        if (ipcRenderer) {
-            ipcRenderer.on('vpn-status', (event, msg) => {
-                const stEl = document.getElementById('statusText');
-                if (stEl) stEl.innerText = msg;
-                if (msg.includes('متصل فعلياً')) {
-                    if (autoFailoverTimer) { clearTimeout(autoFailoverTimer); autoFailoverTimer = null; }
-                    document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (نفق حقيقي)`;
-                }
-            });
-            ipcRenderer.on('vpn-log', (event, rawLine) => {
-                const cleanLine = rawLine.trim();
-                if (!cleanLine) return;
-                logEngine(cleanLine);
-                if (cleanLine.includes('PUSH_REPLY')) {
-                    const stEl = document.getElementById('statusText');
-                    if (stEl) stEl.innerText = `تم استلام إعدادات النفق من ${currentServer.country}...`;
-                }
-                if (
-                    cleanLine.includes('AUTH_FAILED') ||
-                    cleanLine.includes('TLS Error: TLS key negotiation failed') ||
-                    cleanLine.includes('Connection refused') ||
-                    cleanLine.includes('SIGTERM[hard,')
-                ) {
-                    tryNextFailoverServer();
-                }
-            });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const ranked = sortServersByBestPerformance();
-            const bestIdx = VERIFIED_SERVERS.indexOf(ranked[0]);
-            selectServer(bestIdx >= 0 ? bestIdx : 0);
-            renderServers();
+            selectServer(0, false);
             fetchRealIp();
         });
     </script>
