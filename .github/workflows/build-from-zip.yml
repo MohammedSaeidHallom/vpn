@@ -90,10 +90,10 @@ jobs:
           app.whenReady().then(createWindow);
           app.on("before-quit", () => { if (vpnProcess) vpnProcess.kill(); });
           '@ | Out-File -FilePath main.js -Encoding utf8
-          node -e 'const pkg = require("./package.json"); pkg.main = "main.js"; pkg.build = { appId: "com.hybervpn.windows", productName: "HyberVPN", files: ["main.js", "vpn-desktop.html"], extraResources: [{ from: "openvpn_bin", to: "openvpn_bin" }], win: { target: "nsis", requestedExecutionLevel: "requireAdministrator" }, nsis: { oneClick: false, perMachine: true, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, createStartMenuShortcut: true } }; require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));'
+          node -e 'const pkg = require("./package.json"); pkg.main = "main.js"; pkg.description = "HyberVPN Desktop Client"; pkg.author = "HyberVPN"; pkg.build = { appId: "com.hybervpn.windows", productName: "HyberVPN", files: ["main.js", "vpn-desktop.html"], extraResources: [{ from: "openvpn_bin", to: "openvpn_bin" }], win: { target: "nsis", requestedExecutionLevel: "requireAdministrator" }, nsis: { oneClick: false, perMachine: true, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, createStartMenuShortcut: true } }; require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));'
 
       - name: Build Windows Setup Installer (.exe)
-        run: npx electron-builder --win
+        run: npx electron-builder --win --publish never
 
       - name: Upload Windows Installer Artifact
         uses: actions/upload-artifact@v4
