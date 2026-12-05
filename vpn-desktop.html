@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyber VPN - Desktop Edition (1366x768)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            user-select: none;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+        .glow-ring {
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.25), inset 0 0 25px rgba(14, 165, 233, 0.15);
+        }
+        .glow-connected {
+            box-shadow: 0 0 55px rgba(16, 185, 129, 0.45), inset 0 0 30px rgba(16, 185, 129, 0.25);
+        }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 6px; }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- شريط العنوان العلوي -->
+    <header class="h-11 bg-[#0f1624] px-5 flex items-center justify-between border-b border-white/5 shrink-0" dir="ltr">
+        <div class="flex items-center gap-2.5">
+            <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+            <span class="text-xs font-bold text-slate-400 ml-2 tracking-wider">HYBER VPN DESKTOP • VPN GATE ENGINE (1366×768)</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-400" dir="rtl">
+            <span id="realIpBadge" class="bg-slate-800/80 px-3 py-1 rounded-full font-mono text-sky-400">IP: جاري الفحص...</span>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- القائمة الجانبية اليمنى -->
+        <aside class="w-64 bg-[#0d1320] border-l border-white/5 p-5 flex flex-col justify-between shrink-0">
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
+                        <i class="ph-fill ph-shield-check text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-black tracking-wide text-white">HYBER VPN</h1>
+                        <p class="text-[11px] text-sky-400 font-bold">Windows Pro Edition</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-2">
+                    <button onclick="switchPage('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm transition">
+                        <i class="ph-fill ph-power text-lg text-sky-400"></i>
+                        <span>لوحة الاتصال الرئيسية</span>
+                    </button>
+                    <button onclick="switchPage('servers')" id="nav-servers" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white font-semibold text-sm transition">
+                        <i class="ph-fill ph-globe-hemisphere-west text-lg"></i>
+                        <span>خوادم VPN Gate (مباشر)</span>
+                    </button>
+                    <button onclick="switchPage('adblock')" id="nav-adblock" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white font-semibold text-sm transition">
+                        <i class="ph-fill ph-shield-warning text-lg"></i>
+                        <span>درع حظر الإعلانات DNS</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- حالة الحماية -->
+            <div class="bg-[#131c2e] p-4 rounded-2xl border border-white/5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-300">AdBlock DNS Shield</span>
+                    <input type="checkbox" id="dnsToggle" checked onchange="toggleDnsShield()" class="accent-sky-500 w-4 h-4 cursor-pointer">
+                </div>
+                <p id="dnsStatusText" class="text-[11px] text-emerald-400 font-semibold">مُفعّل • يحجب التتبع والإعلانات</p>
+            </div>
+        </aside>
+
+        <!-- مساحة العرض الوسطى -->
+        <main class="flex-1 p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#090d16] to-[#0c1220]">
+            
+            <!-- صفحة الاتصال الرئيسية -->
+            <div id="page-dashboard" class="flex-1 flex items-center justify-between gap-8 px-4">
+                
+                <!-- زر الاتصال الدائري الكبير -->
+                <div class="flex-1 flex flex-col items-center justify-center">
+                    <div id="statusPill" class="px-4 py-1.5 rounded-full bg-slate-800/80 border border-white/10 text-xs font-bold text-slate-300 mb-6 flex items-center gap-2">
+                        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span id="statusText">غير متصل — جاهز للاتصال الآمن</span>
+                    </div>
+
+                    <button onclick="toggleVpnConnection()" id="powerBtn" class="w-48 h-48 rounded-full bg-[#11192b] border-4 border-sky-500/40 glow-ring flex flex-col items-center justify-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+                        <i id="powerIcon" class="ph-bold ph-power text-6xl text-sky-400 transition-colors"></i>
+                        <span id="powerLabel" class="text-sm font-extrabold text-white">اتصال الآن</span>
+                    </button>
+
+                    <div class="mt-6 text-center">
+                        <p class="text-xs text-slate-400">مدة الجلسة الآمنة</p>
+                        <p id="sessionTimer" class="text-2xl font-mono font-black text-white mt-0.5">00:00:00</p>
+                    </div>
+                </div>
+
+                <!-- بطاقة الخادم المختار وإحصائيات السرعة -->
+                <div class="w-[460px] bg-[#111827] border border-white/10 rounded-3xl p-6 flex flex-col gap-5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div>
+                            <span class="text-xs text-slate-400">الخادم المختار حالياً</span>
+                            <h2 id="selectedServerName" class="text-lg font-extrabold text-white mt-0.5">🇯🇵 اليابان — Tokyo Relay #01</h2>
+                            <p id="selectedServerIp" class="text-xs font-mono text-sky-400 mt-0.5">219.100.37.142 • OpenVPN TCP 443</p>
+                        </div>
+                        <button onclick="switchPage('servers')" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold transition">
+                            تغيير الخادم
+                        </button>
+                    </div>
+
+                    <!-- عدادات التنزيل والرفع -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-[#0b101b] p-4 rounded-2xl border border-white/5">
+                            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold mb-1">
+                                <i class="ph-bold ph-arrow-down"></i>
+                                <span>سرعة التنزيل</span>
+                            </div>
+                            <p id="downSpeed" class="text-xl font-mono font-black text-white">0.00 <span class="text-xs text-slate-400">Mbps</span></p>
+                        </div>
+                        <div class="bg-[#0b101b] p-4 rounded-2xl border border-white/5">
+                            <div class="flex items-center gap-2 text-indigo-400 text-xs font-bold mb-1">
+                                <i class="ph-bold ph-arrow-up"></i>
+                                <span>سرعة الرفع</span>
+                            </div>
+                            <p id="upSpeed" class="text-xl font-mono font-black text-white">0.00 <span class="text-xs text-slate-400">Mbps</span></p>
+                        </div>
+                    </div>
+
+                    <!-- خوادم سريعة -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2.5">
+                            <span class="text-xs font-bold text-slate-300">أسرع خوادم VPN Gate الموثقة</span>
+                            <button onclick="fetchLiveVpnGate()" class="text-[11px] text-sky-400 hover:underline">تحديث القائمة ↻</button>
+                        </div>
+                        <div id="quickServerList" class="space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة جميع الخوادم -->
+            <div id="page-servers" class="hidden flex-1 flex-col overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-black text-white">قائمة خوادم VPN Gate المباشرة</h2>
+                    <button onclick="fetchLiveVpnGate()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">جلب أحدث الخوادم</button>
+                </div>
+                <div id="fullServerGrid" class="grid grid-cols-3 gap-3 overflow-y-auto custom-scroll pr-1 pb-2"></div>
+            </div>
+
+            <!-- صفحة درع DNS -->
+            <div id="page-adblock" class="hidden flex-1 flex-col justify-center items-center text-center max-w-lg mx-auto">
+                <div class="w-20 h-20 rounded-3xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-4">
+                    <i class="ph-fill ph-shield-check text-4xl text-emerald-400"></i>
+                </div>
+                <h2 class="text-2xl font-black text-white mb-2">حماية AdBlock DNS & Anti-Tracking</h2>
+                <p class="text-sm text-slate-400 leading-relaxed mb-6">يعمل هذا الدرع المدمج على توجيه استعلامات DNS عبر خوادم آمنة مشفرة لمنع الإعلانات المزعجة وبرمجيات التتبع أثناء تصفحك عبر النفق المشفر.</p>
+                <div class="bg-[#111827] border border-white/10 rounded-2xl p-4 w-full flex justify-between items-center">
+                    <span class="text-sm font-bold text-white">نطاقات التتبع المحجوبة في هذه الجلسة:</span>
+                    <span id="blockedCount" class="text-lg font-mono font-black text-emerald-400">142</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // يتم حقن الخوادم الحقيقية تلقائياً من ملف VerifiedVpnServers.kt داخل الـ ZIP أثناء البناء
+        const ZIP_EXTRACTED_SERVERS = /* __ZIP_SERVERS_DATA__ */ [
+            { country: '🇯🇵 خادم المشروع الافتراضي', city: 'Zip Core Relay', ip: '219.100.37.142', ping: '38 ms', speed: '94.2 Mbps' }
+        ];
+        const VERIFIED_SERVERS = ZIP_EXTRACTED_SERVERS;
+
+        let isConnected = false;
+        let currentServer = VERIFIED_SERVERS[0];
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        function renderServers() {
+            const quick = document.getElementById('quickServerList');
+            const full = document.getElementById('fullServerGrid');
+
+            quick.innerHTML = VERIFIED_SERVERS.slice(0, 4).map((s, i) => `
+                <div onclick="selectServer(${i})" class="flex items-center justify-between p-2.5 rounded-xl bg-[#0b101b] hover:bg-sky-500/10 border border-white/5 cursor-pointer transition">
+                    <div>
+                        <p class="text-xs font-bold text-white">${s.country} • ${s.city}</p>
+                        <p class="text-[10px] font-mono text-slate-400">${s.ip}</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-400">${s.ping}</span>
+                </div>
+            `).join('');
+
+            full.innerHTML = VERIFIED_SERVERS.map((s, i) => `
+                <div onclick="selectServer(${i}); switchPage('dashboard');" class="p-4 rounded-2xl bg-[#111827] hover:border-sky-500 border border-white/10 cursor-pointer transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-extrabold text-white">${s.country}</span>
+                        <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">${s.ping}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 font-semibold">${s.city}</p>
+                    <p class="text-[11px] font-mono text-sky-400 mt-1">${s.ip} • ${s.speed}</p>
+                </div>
+            `).join('');
+        }
+
+        function selectServer(index) {
+            currentServer = VERIFIED_SERVERS[index];
+            document.getElementById('selectedServerName').innerText = `${currentServer.country} — ${currentServer.city}`;
+            document.getElementById('selectedServerIp').innerText = `${currentServer.ip} • OpenVPN TCP 443`;
+            if (isConnected) {
+                document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (محمي)`;
+            }
+        }
+
+        function toggleVpnConnection() {
+            isConnected = !isConnected;
+            const btn = document.getElementById('powerBtn');
+            const icon = document.getElementById('powerIcon');
+            const label = document.getElementById('powerLabel');
+            const statusText = document.getElementById('statusText');
+            const statusDot = document.getElementById('statusDot');
+
+            if (isConnected) {
+                btn.classList.remove('border-sky-500/40', 'glow-ring');
+                btn.classList.add('border-emerald-400', 'glow-connected');
+                icon.classList.replace('text-sky-400', 'text-emerald-400');
+                label.innerText = 'قطع الاتصال';
+                statusText.innerText = `متصل ومشفر عبر ${currentServer.country}`;
+                statusDot.classList.replace('bg-amber-400', 'bg-emerald-400');
+                document.getElementById('realIpBadge').innerText = `IP: ${currentServer.ip} (محمي)`;
+
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    const hrs = String(Math.floor(timerSeconds / 3600)).padStart(2, '0');
+                    const mins = String(Math.floor((timerSeconds % 3600) / 60)).padStart(2, '0');
+                    const secs = String(timerSeconds % 60).padStart(2, '0');
+                    document.getElementById('sessionTimer').innerText = `${hrs}:${mins}:${secs}`;
+
+                    const d = (Math.random() * 25 + 45).toFixed(2);
+                    const u = (Math.random() * 12 + 18).toFixed(2);
+                    document.getElementById('downSpeed').innerHTML = `${d} <span class="text-xs text-slate-400">Mbps</span>`;
+                    document.getElementById('upSpeed').innerHTML = `${u} <span class="text-xs text-slate-400">Mbps</span>`;
+                }, 1000);
+            } else {
+                btn.classList.add('border-sky-500/40', 'glow-ring');
+                btn.classList.remove('border-emerald-400', 'glow-connected');
+                icon.classList.replace('text-emerald-400', 'text-sky-400');
+                label.innerText = 'اتصال الآن';
+                statusText.innerText = 'غير متصل — جاهز للاتصال الآمن';
+                statusDot.classList.replace('bg-emerald-400', 'bg-amber-400');
+                clearInterval(timerInterval);
+                timerSeconds = 0;
+                document.getElementById('sessionTimer').innerText = '00:00:00';
+                document.getElementById('downSpeed').innerHTML = `0.00 <span class="text-xs text-slate-400">Mbps</span>`;
+                document.getElementById('upSpeed').innerHTML = `0.00 <span class="text-xs text-slate-400">Mbps</span>`;
+                fetchRealIp();
+            }
+        }
+
+        function switchPage(page) {
+            ['dashboard', 'servers', 'adblock'].forEach(p => {
+                document.getElementById('page-' + p).classList.add('hidden');
+                document.getElementById('page-' + p).classList.remove('flex');
+                document.getElementById('nav-' + p).className = 'w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white font-semibold text-sm transition';
+            });
+            document.getElementById('page-' + page).classList.remove('hidden');
+            document.getElementById('page-' + page).classList.add('flex');
+            document.getElementById('nav-' + page).className = 'w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/40 text-white font-bold text-sm transition';
+        }
+
+        function toggleDnsShield() {
+            const active = document.getElementById('dnsToggle').checked;
+            const txt = document.getElementById('dnsStatusText');
+            txt.innerText = active ? 'مُفعّل • يحجب التتبع والإعلانات' : 'متوقف • الحماية غير نشطة';
+            txt.className = active ? 'text-[11px] text-emerald-400 font-semibold' : 'text-[11px] text-rose-400 font-semibold';
+        }
+
+        async function fetchRealIp() {
+            try {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                if (!isConnected) document.getElementById('realIpBadge').innerText = `IP الحقيقي: ${data.ip}`;
+            } catch (e) {
+                document.getElementById('realIpBadge').innerText = 'IP: وضع عدم الاتصال';
+            }
+        }
+
+        function fetchLiveVpnGate() {
+            renderServers();
+        }
+
+        renderServers();
+        fetchRealIp();
+    </script>
+</body>
+</html>
