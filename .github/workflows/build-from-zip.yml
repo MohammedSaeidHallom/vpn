@@ -25,7 +25,7 @@ jobs:
             exit 1
           }
 
-      - name: Install Real OpenVPN Engine & Drivers
+      - name: Install Real OpenVPN Engine & Wintun Driver
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "openvpn_bin"
@@ -61,9 +61,9 @@ jobs:
 
             ipcMain.on("vpn-connect", (event, server) => {
               if (vpnProcess) { vpnProcess.kill(); vpnProcess = null; }
+              exec("taskkill /F /IM openvpn.exe", () => {});
               const ovpnPath = path.join(os.tmpdir(), "hyber_active.ovpn");
-              const finalOvpn = server.ovpn + "\nwindows-driver wintun\nblock-outside-dns\n";
-              fs.writeFileSync(ovpnPath, finalOvpn, "utf8");
+              fs.writeFileSync(ovpnPath, server.ovpn, "utf8");
               const binDir = fs.existsSync(path.join(process.resourcesPath, "openvpn_bin"))
                 ? path.join(process.resourcesPath, "openvpn_bin")
                 : path.join(__dirname, "openvpn_bin");
@@ -88,7 +88,7 @@ jobs:
             });
           }
           app.whenReady().then(createWindow);
-          app.on("before-quit", () => { if (vpnProcess) vpnProcess.kill(); });
+          app.on("before-quit", () => { if (vpnProcess) vpnProcess.kill(); exec("taskkill /F /IM openvpn.exe", () => {}); });
           '@ | Out-File -FilePath main.js -Encoding utf8
           node -e 'const pkg = require("./package.json"); pkg.main = "main.js"; pkg.description = "HyberVPN Desktop Client"; pkg.author = "HyberVPN"; pkg.build = { appId: "com.hybervpn.windows", productName: "HyberVPN", files: ["main.js", "vpn-desktop.html"], extraResources: [{ from: "openvpn_bin", to: "openvpn_bin" }], win: { target: "nsis", requestedExecutionLevel: "requireAdministrator" }, nsis: { oneClick: false, perMachine: true, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, createStartMenuShortcut: true } }; require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));'
 
