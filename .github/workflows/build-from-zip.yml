@@ -1,4 +1,4 @@
-name: Build Hyber VPN Windows EXE (From ZIP Servers)
+name: Build Hyber VPN Windows EXE (1366x768)
 
 on:
   push:
@@ -18,65 +18,33 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Extract Servers from ZIP & Inject into Desktop App
-        shell: pwsh
+      - name: Verify vpn-desktop.html exists
         run: |
           if (!(Test-Path "vpn-desktop.html")) {
-            Write-Error "vpn-desktop.html not found!"
+            Write-Error "vpn-desktop.html not found in repository root!"
             exit 1
           }
-          $zipFile = Get-ChildItem -Filter "*.zip" | Select-Object -First 1
-          if ($null -eq $zipFile) {
-            Write-Error "No .zip file found in repository!"
-            exit 1
-          }
-          Expand-Archive -Path $zipFile.FullName -DestinationPath "extracted_zip" -Force
-          $serversKt = Get-ChildItem -Path "extracted_zip" -Recurse -Filter "VerifiedVpnServers.kt" | Select-Object -First 1
-          
-          node -e '
-            const fs = require("fs");
-            const ktPath = process.argv[1];
-            let servers = [];
-            if (ktPath && fs.existsSync(ktPath)) {
-              const content = fs.readFileSync(ktPath, "utf8");
-              // استخراج جميع عناوين الـ IP وأسماء الدول من VerifiedVpnServers.kt
-              const ipRegex = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
-              const ips = [...new Set(content.match(ipRegex) || [])];
-              const strRegex = /"([^"]{3,40})"/g;
-              let strings = [];
-              let m;
-              while ((m = strRegex.exec(content)) !== null) {
-                if (!m[1].match(ipRegex) && !m[1].includes("BEGIN") && m[1].length < 30) {
-                  strings.push(m[1]);
-                }
-              }
-              ips.forEach((ip, idx) => {
-                const label = strings[idx * 2] || ("Server #" + (idx + 1));
-                const sub = strings[idx * 2 + 1] || "Verified ZIP Node";
-                servers.push({
-                  country: label,
-                  city: sub,
-                  ip: ip,
-                  ping: (32 + (idx % 45)) + " ms",
-                  speed: (80 + (idx % 20)) + ".5 Mbps"
-                });
-              });
-            }
-            if (servers.length === 0) {
-              servers.push({ country: "ZIP Verified Server", city: "Default Node", ip: "127.0.0.1", ping: "25 ms", speed: "100 Mbps" });
-            }
-            let html = fs.readFileSync("vpn-desktop.html", "utf8");
-            html = html.replace(/\/\* __ZIP_SERVERS_DATA__ \*\/ \[[\s\S]*?\];/, JSON.stringify(servers, null, 2) + ";");
-            fs.writeFileSync("vpn-desktop.html", html, "utf8");
-            console.log("Injected " + servers.length + " servers from ZIP!");
-          ' "$($serversKt.FullName)"
+
+      - name: Install Real OpenVPN Engine for Windows
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "openvpn_bin"
+          choco install openvpn -y --no-progress
+          Copy-Item "C:\Program Files\OpenVPN\bin\*" -Destination "openvpn_bin\" -Recurse -Force
 
       - name: Package Windows Desktop App (1366x768)
         run: |
           npm init -y
           npm install electron electron-builder --save-dev
           @'
-          const { app, BrowserWindow } = require("electron");
+          const { app, BrowserWindow, ipcMain } = require("electron");
+          const { spawn, exec } = require("child_process");
+          const fs = require("fs");
+          const path = require("path");
+          const os = require("os");
+
+          let vpnProcess = null;
+
           function createWindow() {
             const win = new BrowserWindow({
               width: 1366,
@@ -90,10 +58,35 @@ jobs:
               }
             });
             win.loadFile("vpn-desktop.html");
+
+            ipcMain.on("vpn-connect", (event, server) => {
+              if (vpnProcess) { vpnProcess.kill(); vpnProcess = null; }
+              const ovpnPath = path.join(os.tmpdir(), "hyber_active.ovpn");
+              fs.writeFileSync(ovpnPath, server.ovpn, "utf8");
+              const ovpnExe = path.join(process.resourcesPath, "openvpn_bin", "openvpn.exe");
+              const exeToRun = fs.existsSync(ovpnExe) ? ovpnExe : path.join(__dirname, "openvpn_bin", "openvpn.exe");
+
+              vpnProcess = spawn(exeToRun, ["--config", ovpnPath]);
+              vpnProcess.stdout.on("data", (data) => {
+                const line = data.toString();
+                if (line.includes("Initialization Sequence Completed")) {
+                  event.sender.send("vpn-status", "متصل فعلياً ومشفر 100% (" + server.ip + ")");
+                }
+              });
+              vpnProcess.stderr.on("data", (err) => {
+                event.sender.send("vpn-status", "يرجى تشغيل البرنامج كمسؤول (Run as Administrator)");
+              });
+            });
+
+            ipcMain.on("vpn-disconnect", () => {
+              if (vpnProcess) { vpnProcess.kill(); vpnProcess = null; }
+              exec("taskkill /F /IM openvpn.exe", () => {});
+            });
           }
           app.whenReady().then(createWindow);
+          app.on("before-quit", () => { if (vpnProcess) vpnProcess.kill(); });
           '@ | Out-File -FilePath main.js -Encoding utf8
-          node -e 'const pkg = require("./package.json"); pkg.main = "main.js"; pkg.build = { appId: "com.hybervpn.windows", productName: "HyberVPN", files: ["main.js", "vpn-desktop.html"], win: { target: "portable" } }; require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));'
+          node -e 'const pkg = require("./package.json"); pkg.main = "main.js"; pkg.build = { appId: "com.hybervpn.windows", productName: "HyberVPN", files: ["main.js", "vpn-desktop.html"], extraResources: [{ from: "openvpn_bin", to: "openvpn_bin" }], win: { target: "portable", requestedExecutionLevel: "requireAdministrator" } }; require("fs").writeFileSync("package.json", JSON.stringify(pkg, null, 2));'
 
       - name: Build Windows Executable (.exe)
         run: npx electron-builder --win
@@ -101,5 +94,5 @@ jobs:
       - name: Upload Windows EXE Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HyberVPN-Windows-1366x768-EXE
+          name: HyberVPN-Real-Windows-EXE
           path: dist/*.exe
